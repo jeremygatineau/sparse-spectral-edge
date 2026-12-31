@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor}
+\definecolor{accent}{HTML}{006965}
+\usepackage[colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lean}{\begingroup\small\catcode`\_=12 \leanaux}
+\newcommand{\leanaux}[1]{\nolinkurl{#1}\endgroup}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\title{Small singular values and the Perron eigenvalue\\ at the spectral edge of sparse random digraphs}
+\author{Jeremy Gatineau}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Full edge universality of the small singular values fails for directed Erd\H os--R\'enyi graphs of fixed mean degree $d>1$. Let $A$ be the adjacency matrix. At a point $z$ of the unit circle, the small singular values of $A/\sqrt d-z$ have order $n^{-3/4}$ and, once rescaled, converge to those of a Ginibre matrix at a randomly shifted point. The shift depends on the graph through its Perron eigenvalue $\lambda$. It is proportional to $P$, the Gaussian limit of $\sqrt n\,(\lambda/d-1)$, and it is the same at all points of the circle. Consequently, their edge universality still holds, but on the effective edge of the graph, the circle of radius $\sqrt{\lambda/d}\approx1+P/(2\sqrt n)$. There the limit is the unshifted Ginibre law. The proofs are verified in Lean. This note states the results and outlines the proof.
+\end{abstract}
+
+\section{Results}
+The entries of $A$ are independent, loops included, and equal to one with probability $d/n$. Let $\lambda$ be the Perron eigenvalue of $A$, that is its spectral radius, and let
+\[
+ P_n=\sqrt n\,(\lambda/d-1),\qquad H_n=\frac{\sum_{ij}A_{ij}-nd}{\sqrt{nd}},\qquad c=\frac d{d-1}.
+\]
+Singular values are counted with multiplicity, $s_1\le s_2\le\cdots$. A configuration is a list of points $x_1\le x_2\le\cdots$ of $[0,\infty]$ together with its total weight, which for a finite list is $\sum_j(1+x_j^2)^{-1}$. For a limit of finite lists it is the limit of their total weights. Configurations converge if every $x_j$ and the total weight converge. This excludes a loss of weight at infinity, and it includes the smallest point.
+
+\begin{theorem}[Ginibre edge laws]\label{gin}
+Let $G_m$ be an $m\times m$ matrix of independent standard Gaussian entries, real or circular complex. For every real $\theta$ the configurations $\{m^{3/4}s_j(G_m/\sqrt m-\zeta_m)\}_j$ have a limit law $\GG_\theta$ for all $\zeta_m$ with $\sqrt m\,(1-|\zeta_m|^2)\to\theta$, where $\zeta_m$ is real if $G_m$ is. Under $\GG_\theta$ the first point is almost surely positive and finite, and the total weight is the sum of the weights of the points.
+\end{theorem}
+
+\begin{theorem}[Deterministic shifts]\label{main}
+Let finitely many $z_{r,n}$ converge to distinct points $v_r$ of the unit circle, no two of them conjugate, with $z_{r,n}$ real if $v_r=\pm1$. Suppose that $\sqrt n\,(|z_{r,n}|^2-1)\to\Delta_r$. Then
+\[
+ \Bigl(P_n,\,H_n,\,\bigl(\{c^{-1/4}n^{3/4}s_j(A/\sqrt d-z_{r,n})\}_j\bigr)_r\Bigr)\Rightarrow\bigl(P,\,H,\,(\Xi_r)_r\bigr).
+\]
+Here $(P,H)$ is a centered Gaussian pair with variances $1/(d-1)$ and $1$ and covariance $1/\sqrt d$. Given this pair the $\Xi_r$ are independent with the laws $\GG_{(P-\Delta_r)/\sqrt c}$, real for $v_r=\pm1$ and complex otherwise.
+\end{theorem}
+
+By \emph{edge universality} we mean here that the small singular values at the edge have the limit $\GG_0$, that of a Ginibre matrix at the unit circle. For $|z|=1$ the limit in Theorem~\ref{main} is a mixture of the laws $\GG_\theta$ instead.
+
+\begin{theorem}[Failure of universality]\label{fail}
+Let $|z|=1$ and $a>0$. The points $\{a\,n^{3/4}s_j(A/\sqrt d-z)\}_j$ do not converge in law to those of $\GG_\theta$, real or complex, for any fixed $\theta$.
+\end{theorem}
+
+Let $N_k$ be the number of directed walks with $k$ steps.
+
+\begin{theorem}[Walks]\label{walks}
+The convergence in Theorem~\ref{main} holds jointly with that of the ratios $\sqrt n\,(N_k/(dN_{k-1})-1)$, $k\ge1$. Their limits are $X_1+\cdots+X_k$ with independent $X_j\sim N(0,d^{-j})$, while $P=\sum_{j\ge1}X_j$ and $H=\sqrt d\,X_1$. The conditional law of the configurations depends on the $X_j$ only through $P$.
+\end{theorem}
+
+\begin{theorem}[Effective radius]\label{own}
+Let $|z_{r,n}|=1$ in Theorem~\ref{main} and replace $z_{r,n}$ by $\sqrt{\lambda/d}\,z_{r,n}$. Then the $\Xi_r$ have the laws $\GG_0$ and are independent of one another and of $(P,H)$.
+\end{theorem}
+
+\paragraph{Remarks.} The edge of each graph is displaced by an amount of order $n^{-1/2}$, and this displacement changes the limit law of the small singular values. By Theorem~\ref{own} it is given by the effective radius $\sqrt{\lambda/d}$, so by the Perron eigenvalue, although this eigenvalue of $A/\sqrt d$ lies near $\sqrt d$, away from the circle. The parameter $P/\sqrt c$ in Theorem~\ref{main} has variance $1/d$. It tends to zero as the degree grows, in line with the universality proved by He \cite{he} for growing degree. By Theorem~\ref{walks} the number of edges alone accounts for the fraction $(d-1)/d$ of the variance of $P$, and the numbers of walks with $1,\dots,k$ steps together account for the fraction $1-d^{-k}$.
+
+\section{Relation to earlier work}
+Coste and Zhu \cite{cz} proved that the support of the limiting eigenvalue law of $A/\sqrt d$ has outer radius one, and that all eigenvalues but the first have modulus $1+o(1)$ at any fixed rank. Their Lean proof also shows that the support is the whole closed unit disk. The limiting law had been constructed by Sah, Sahasrabudhe and Sawhney \cite{sss}. These results locate the edge. The present ones describe the fluctuations around it, with an independent proof.
+
+\emph{Perron eigenvalue.} Its position was found in \cite{bcn,coste,cs}, and Coste and Stephan \cite[Section 5]{cs} conjectured Gaussian fluctuations. For a fixed entry law with positive mean, Silverstein \cite[Theorem 1.2]{sil} proved that the fluctuation is Gaussian and given to leading order by the sum of the entries. Hazra and Passuello \cite{hp} treated growing mean degree. At fixed degree walks of every length contribute.
+
+\emph{Eigenvalues at the edge.} For dense matrices Cipolloni, Erd\H os and Schr\"oder \cite{ces} proved that the eigenvalues at the edge have the Ginibre limit, and He \cite{he} proved this for directed graphs whose mean degree is at least a small power of $n$. For symmetric sparse matrices whose mean degree grows like a power of $n$, the leading random displacement of the edge comes from the number of edges. This was proved by Huang, Landon and Yau \cite{hly} and by He and Knowles \cite{hk}. Lee \cite{lee} and Huang and Yau \cite{hy} treated the smaller terms.
+
+\emph{Singular values.} Cipolloni, Erd\H os and Schr\"oder \cite{cesmin} bounded the least singular value of a Ginibre matrix at the edge from below at its scale $m^{-3/4}$. They also computed the limiting density of the small singular values, for complex matrices in \cite{cesmin} and for real ones in \cite{cesreal}. For complex matrices the limiting correlation kernel is that of the hard edge Pearcey process. It was found by Kuijlaars, Mart\'inez-Finkelshtein and Wielonsky \cite{kmw} for squared Bessel paths, and further formulas are in \cite{fl,dv}. So the limit $\GG_\theta$ is not new in the complex case. The Lean proof does not use these formulas and treats both fields together.
+
+A literature search on 30 December 2026 found no earlier limit law for the small singular values of $A/\sqrt d-z$ on the unit circle at fixed mean degree, and none in which the edge is measured from the Perron eigenvalue of a directed graph.
+
+\section{Outline of the proof}
+Names in typewriter font are those of the Lean library, without the common prefix \lean{SparseEdge}.
+
+\paragraph{Counts.} The proof works with the smoothed counts $R_\kappa=\sum_j\kappa^2/(x_j^2+\kappa^2)$ of a configuration. If its total weight exceeds the sum of the weights of the points by $r$, the term $\kappa^2r$ is added, so that $R_1$ is always the total weight. These counts, at countably many widths $\kappa$, determine the configuration (\lean{MicroLaw.Process.Cloud.ext_trace}). It suffices to find the joint limits of smooth functions of finitely many counts.
+
+\paragraph{Replacing some edges by Gaussian noise.} Let $T=n^{1/16}$. A random set of about the fraction $T/\sqrt n$ of the edges is removed from $A$, with the same deterministic mean as before. Let $K_T(z)$ be the resulting matrix minus $z$, in units of $n^{-3/4}$. Given the retained graph, the removed edges can be replaced by Gaussian matrices $\sqrt T\,\mathcal N_r$, real for $v_r=\pm1$ and circular complex otherwise, which are \emph{independent for different directions} $v_r$, with an error that tends to zero (\lean{Limit.PathRound.replace_weight}). The reason is that at two directions, neither equal nor conjugate, corresponding rows of the two resolvents have small inner products. All dependence between directions is left in the retained graph.
+
+\paragraph{Reduction to two parameters.} Let $\Sigma$ be a fixed invertible matrix and $b_j=T^2/s_j(\Sigma)^2$. The counts of $\Sigma+\sqrt T\,\mathcal N$ depend on $\Sigma$ only through
+\[
+ p=\sum_jb_j-T\qquad\text{and}\qquad\sum_jb_j^2,
+\]
+up to an error of at most a constant times $\sum_jb_j^3+1/T$, where the constant depends on the test function (\lean{Gauss/Compare.lean}, \lean{Gauss/Limit.lean}). One replaces the weights $b_j$ one after another by many small equal weights with the same second moment, and changes $T$ at each step so that $p$ stays the same. If all weights are equal, $\Sigma+\sqrt T\,\mathcal N$ is a shifted Ginibre matrix. For $p\to\theta$ and $\sum b_j^2\to c$ the limit is $\GG_{\theta/\sqrt c}$ with all points multiplied by $c^{1/4}$. This also gives Theorem~\ref{gin} (\lean{MicroLaw.Process.ginibre_edge}). An exact equation for the exponential moments of the counts excludes a loss of weight at infinity, an empty limit and a point at zero (\lean{Process/Proper.lean}).
+
+\paragraph{The two parameters of the graph.} In this step the two parameters are computed for the retained graph: the second one tends to the constant $c$, and the first one is asymptotically a sum over paths, the same for all $z$, minus the offset $\Delta$. For $\Sigma=K_T(z)$ one needs $\sum b_j^2\to c$, $\sum b_j^3\to0$ and the value of $p$. All three follow from the counts of $K_T(z)$ at the widths $T$, $\sqrt2\,T$ and $\sqrt3\,T$, which satisfy
+\[
+ \tfrac1kR_{\sqrt k\,T}=T-ck+Z_T-\Delta+o(1),\qquad k=1,2,3,\qquad\Delta=\sqrt n\,(|z|^2-1),
+\]
+in probability. Here $Z_T$ is a sum over all sequences of distinct vertices, of the products of the centered entries of the retained graph along the sequence, normalized as in the next paragraph. It does not depend on $z$. The constant $c$ appears since the fourth moment of an entry is as large as its variance. Removing one vertex gives equations for the characteristic functions of the three displacements. They show that the displacements agree up to $o(1)$ and that their limit has the law $N(0,1/(d-1))$, jointly with the number of edges (\lean{MicroLaw.Drift.entrance_law}). The same method applies jointly with the sum over at most $k$ steps. In every limit law the covariance of the two is $\sum_{j\le k}d^{-j}$, and the variance of the sum is at most this number. So the limit of the difference has second moment at most $d^{-k}/(d-1)$ for every $k$, and the displacement is $Z_T$ (\lean{Limit.PathRound.primary_paths}).
+
+\paragraph{Paths and the Perron eigenvalue.} The Perron eigenvalue is determined by sums over walks. Let $\bar A=A-\frac dn\one\one^{\top}$. The sums $n^{-1/2}d^{-j}\,\one^{\top}\bar A^{\,j}\one$, or the same sums over self-avoiding paths, converge jointly to independent $X_j\sim N(0,d^{-j})$. Both sides of the identity
+\[
+ \det(I-xA/d)=\det(I-x\bar A/d)\,\Bigl(1-\frac xn\one^{\top}(I-x\bar A/d)^{-1}\one\Bigr)
+\]
+have their zero near $x=1$ at $x=d/\lambda$, and $\det(I-x\bar A/d)$ is bounded away from zero there with high probability. Expanding shows that $P_n$ is asymptotically the sum over all $j$. So $P_n-Z_T\to0$ in probability, and the ratios $N_k/N_{k-1}$ give the partial sums (\lean{Perron.PathCoupling.paths_outlier}). With the previous steps this proves Theorem~\ref{walks} (\lean{Limit.PathRound.path_edge}). Theorem~\ref{main} is the part of it without the walk ratios.
+
+\paragraph{Effective radius.} In this step the deterministic shift is replaced by one that depends on the graph. The effective radius $\sqrt{\lambda/d}$ is a function of $A$, so Theorem~\ref{main} does not apply directly. If $P_n$ is rounded to a multiple of a small $\delta>0$, the radius has only few possible values, and the limit of Theorem~\ref{main} holds for each of them (\lean{Limit.fixed_cell}). The limit is then $\GG_{(P-[P]_\delta)/\sqrt c}$ given $P$, which tends to $\GG_0$ as $\delta\to0$. It remains to pass to the exact radius. The rounding displaces the shift by up to order $\delta n^{-1/2}$, much more than the scale $n^{-3/4}$ of the singular values. This has no effect in the limit because, unless an eigenvalue of $A/\sqrt d$ lies within a small multiple of $n^{-1/2}$ of the shift, the counts change little when the shift moves by this amount. 
+
+That such an eigenvalue is unlikely follows from a second limit theorem (\lean{Limit.moving_own_joint_limit}). It says that the points $\sqrt{n/c}\;\bar z\,(\mu-\sqrt{\lambda/d}\,z)$, where $\mu$ runs through the eigenvalues of $A/\sqrt d$, have the same limit as the points $\sqrt m\,(\mu'-1)$ for the eigenvalues $\mu'$ of a Ginibre matrix $G_m/\sqrt m$, real for $v_r=\pm1$ and complex otherwise. This limit is independent of $P$. For its proof the removed edges are replaced by \emph{one} Gaussian matrix for all shifts $z+w/\sqrt n$ near one direction (\lean{Nearby/Noise.lean}). The joint law of the counts at these shifts then depends on the retained graph only through traces of products of two and of four resolvents (\lean{Pencil/Data.lean}), and these depend on the graph only through $P_n$, up to $o(1)$. The eigenvalues are recovered from the counts by Girko's formula. Very small singular values do not contribute, since the limit law of the singular values at real $w$ controls their average over complex $w$ (\lean{Eigen/SoftCompact.lean}). For Ginibre matrices, Jensen's formula shows that an eigenvalue very close to the shift is unlikely (\lean{Limit/Hit.lean}). This gives the limit at the exact radius (\lean{Limit.remove_rounding}) and proves Theorem~\ref{own} (\lean{Limit.moving_exact_radius_first}).
+
+\paragraph{Failure of universality.} Under $\GG_\theta$ the counts satisfy $R_\kappa=\kappa^{4/3}+\frac\theta3\kappa^{2/3}+o(\kappa^{2/3})$ almost surely as $\kappa\to\infty$ (\lean{Radius.excess_ae}). If all points are multiplied by $a$, the count at the width $\kappa$ becomes $R_{\kappa/a}$. So $a=1$ in the scale of Theorem~\ref{main}, by the first term, and $\theta$ is determined by the second one. In the limit of the graph this number is $P/\sqrt c$, which is Gaussian and so differs from any fixed $\theta$ almost surely (\lean{Radius.randomEdge_param}). This proves Theorem~\ref{fail}.
+
+\section{The Lean statements}
+\sloppy Theorem~\ref{gin} is \lean{edge_law_exists} and \lean{edge_law_proper}, Theorem~\ref{main} is \lean{singular_values_deterministic_shift}, Theorem~\ref{fail} is \lean{edge_universality_fails}, Theorem~\ref{walks} is \lean{singular_values_walk_counts} and Theorem~\ref{own} is \lean{singular_values_perron_radius}, all in \lean{SparseEdgeChallenge/SingularValues.lean}. That file imports only Mathlib and contains every definition that is needed. Its indices start at zero. The parameter $p$ of an edge law there is $\theta$ here. For $1\le n<d$ the edge probability is set to one.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{1pt}\raggedright
+\bibitem{bcn} C. Bordenave, S. Coste and R. R. Nadakuditi. \emph{Detection thresholds in very sparse matrix completion}. \arxiv{2005.06062}.
+\bibitem{ces} G. Cipolloni, L. Erd\H os and D. Schr\"oder. \emph{Edge universality for non-Hermitian random matrices}. \arxiv{1908.00969}.
+\bibitem{cesmin} G. Cipolloni, L. Erd\H os and D. Schr\"oder. \emph{Optimal lower bound on the least singular value of the shifted Ginibre ensemble}. \arxiv{1908.01653}.
+\bibitem{cesreal} G. Cipolloni, L. Erd\H os and D. Schr\"oder. \emph{Density of small singular values of the shifted real Ginibre ensemble}. \arxiv{2105.13720}.
+\bibitem{coste} S. Coste. \emph{Sparse matrices: convergence of the characteristic polynomial seen from infinity}. \arxiv{2106.00593}.
+\bibitem{cs} S. Coste and L. Stephan. \emph{A simpler spectral approach for clustering in directed networks}. \arxiv{2102.03188}.
+\bibitem{cz} S. Coste and Y. Zhu. \emph{The spectral edge of sparse directed Erd\H os--R\'enyi graphs}. \arxiv{2609.18369}. Lean proof: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000135}{PALOMAR-2026-12-18-000135}.
+\bibitem{dv} S. Delvaux and B. Vet\H{o}. \emph{The hard edge tacnode process and the hard edge Pearcey process with non-intersecting squared Bessel paths}. \arxiv{1412.0831}.
+\bibitem{fl} P. J. Forrester and D.-Z. Liu. \emph{Singular values for products of complex Ginibre matrices with a source: hard edge limit and phase transition}. \arxiv{1503.07955}.
+\bibitem{hp} R. S. Hazra and G. Passuello. \emph{Spectrum of directed inhomogeneous random graphs}. \arxiv{2607.08696}.
+\bibitem{he} Y. He. \emph{Edge universality of sparse Erd\H os--R\'enyi digraphs}. \arxiv{2304.04723}.
+\bibitem{hk} Y. He and A. Knowles. \emph{Fluctuations of extreme eigenvalues of sparse Erd\H os--R\'enyi graphs}. \arxiv{2005.02254}.
+\bibitem{hly} J. Huang, B. Landon and H.-T. Yau. \emph{Transition from Tracy--Widom to Gaussian fluctuations of extremal eigenvalues of sparse Erd\H os--R\'enyi graphs}. \arxiv{1712.03936}.
+\bibitem{hy} J. Huang and H.-T. Yau. \emph{Edge universality of sparse random matrices}. \arxiv{2206.06580}.
+\bibitem{kmw} A. B. J. Kuijlaars, A. Mart\'inez-Finkelshtein and F. Wielonsky. \emph{Non-intersecting squared Bessel paths: critical time and double scaling limit}. \arxiv{1011.1278}.
+\bibitem{lee} J. Lee. \emph{Higher order fluctuations of extremal eigenvalues of sparse random matrices}. \arxiv{2108.11634}.
+\bibitem{sss} A. Sah, J. Sahasrabudhe and M. Sawhney. \emph{The limiting spectral law for sparse iid matrices}. \arxiv{2310.17635}.
+\bibitem{sil} J. W. Silverstein. \emph{The spectral radii and norms of large dimensional non-central random matrices}. Comm. Statist. Stochastic Models 10 (1994), 525--532.
+\end{thebibliography}
+\end{document}

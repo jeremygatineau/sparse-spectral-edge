@@ -1,0 +1,15 @@
+{
+  "challenge_module": "SparseEdgeChallenge.SingularValues",
+  "solution_module": "SparseEdgeSolution.SingularValues",
+  "theorem_names": [
+    "SparseEdge.SingularValueLimits.edge_law_exists",
+    "SparseEdge.SingularValueLimits.edge_law_proper",
+    "SparseEdge.SingularValueLimits.singular_values_deterministic_shift",
+    "SparseEdge.SingularValueLimits.edge_universality_fails",
+    "SparseEdge.SingularValueLimits.singular_values_walk_counts",
+    "SparseEdge.SingularValueLimits.singular_values_perron_radius"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

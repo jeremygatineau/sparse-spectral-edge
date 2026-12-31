@@ -1,0 +1,170 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Small singular values and the Perron eigenvalue at the spectral edge of sparse random digraphs"
+  description: >-
+    Full edge universality of the small singular values fails for directed Erdős–Rényi
+    graphs of fixed mean degree d > 1. Let A be the adjacency matrix, with independent Bernoulli(d/n) entries, loops
+    included. At a point z of the unit circle, the small singular values of A/√d - z have
+    order n^(-3/4) and, once rescaled, converge to those of a Ginibre matrix at a randomly
+    shifted point. The matrix is real at z = ±1 and complex elsewhere. The shift
+    depends on the graph through its Perron eigenvalue λ. It is proportional to P, the Gaussian
+    limit of √n(λ/d - 1), of variance 1/(d-1). The limit is not a Ginibre edge law for any
+    constant rescaling and any fixed shift. The same P appears at all points z, and given
+    P the limits at different points are independent, if no two of them are equal or
+    complex conjugate. P is a sum of independent Gaussian terms of variances d^(-j), and
+    the numbers of walks with 1, 2, 3, … steps determine these terms one after another.
+    Consequently, their edge universality still holds, but on the effective edge of the
+    graph, the circle of radius √(λ/d), about 1 + P/(2√n). There the limit is the unshifted
+    Ginibre law, independent of P. All limits are joint at finitely many points. We also
+    prove that the limit laws of the shifted Ginibre matrices exist and are unique, have
+    a positive finite smallest point and lose no mass at infinity.
+  authors:
+    - "Jeremy Gatineau"
+  responsible_maintainers:
+    - "Jeremy Gatineau"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60B20", "15B52", "05C80", "60F05"]
+
+sources:
+  - title: "Limit law of the small singular values of a sparse random digraph at the unit circle, and its random parameter as the fluctuation of the Perron eigenvalue"
+    type: "original-proof"
+    relationship: "other"
+    location: "note/singular-values.pdf"
+    note: >-
+      First presented in this repository. The note states the results and outlines the
+      proof. A literature search on 30 December 2026 found no earlier limit law for these
+      singular values at fixed mean degree.
+  - title: "The spectral edge of sparse directed Erdős–Rényi graphs"
+    authors: ["Simon Coste", "Yizhe Zhu"]
+    id: "arXiv:2609.18369"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The outer radius of the support of the limiting eigenvalue law of the same matrices, and the moduli of the leading eigenvalues. Not used in the proofs."
+  - title: "The spectral radii and norms of large dimensional non-central random matrices"
+    authors: ["Jack W. Silverstein"]
+    id: "doi:10.1080/15326349408807308"
+    location: "Communications in Statistics. Stochastic Models 10 (1994), 525-532, Theorem 1.2"
+    relationship: "background"
+    note: "Gaussian fluctuation of the Perron eigenvalue for a fixed entry law with positive mean, given to leading order by the sum of the entries."
+  - title: "Spectrum of directed inhomogeneous random graphs"
+    authors: ["Rajat Subhra Hazra", "Giacomo Passuello"]
+    id: "arXiv:2607.08696"
+    relationship: "background"
+    note: "Gaussian outlier fluctuations at growing mean degree."
+  - title: "A simpler spectral approach for clustering in directed networks"
+    authors: ["Simon Coste", "Ludovic Stephan"]
+    id: "arXiv:2102.03188"
+    location: "Section 5"
+    relationship: "background"
+    note: "Conjecture of Gaussian fluctuations for the outliers of sparse directed networks."
+  - title: "Edge universality of sparse Erdős–Rényi digraphs"
+    authors: ["Yukun He"]
+    id: "arXiv:2304.04723"
+    location: "Theorem 1.1"
+    relationship: "background"
+    note: "Ginibre correlations of the eigenvalues at the edge when the mean degree grows at least like a small power of n."
+  - title: "Singular values for products of complex Ginibre matrices with a source: hard edge limit and phase transition"
+    authors: ["Peter J. Forrester", "Dang-Zheng Liu"]
+    id: "arXiv:1503.07955"
+    location: "Theorem 1.2"
+    relationship: "background"
+    note: >-
+      The limiting correlation kernel of the squared small singular values of shifted
+      complex Ginibre matrices, known as the hard edge Pearcey kernel. It was found
+      earlier for squared Bessel paths by Kuijlaars, Martínez-Finkelshtein and Wielonsky
+      (arXiv:1011.1278). The Lean proof is independent of these formulas.
+  - title: "Density of small singular values of the shifted real Ginibre ensemble"
+    authors: ["Giorgio Cipolloni", "László Erdős", "Dominik Schröder"]
+    id: "arXiv:2105.13720"
+    location: "Theorem 2.1"
+    relationship: "background"
+    note: "The limiting density of the small singular values of shifted real Ginibre matrices at the edge. The complex case is in arXiv:1908.01653. Not used in the proofs."
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000135"
+    relationship: "independent"
+    note: >-
+      Coste and Zhu, for the same matrices: existence, uniqueness and support of the
+      limiting eigenvalue law and convergence of the moduli of the leading eigenvalues.
+      It has no limit law for singular values and none for the fluctuation of the Perron
+      root. The present library does not depend on it.
+
+status:
+  scope: >-
+    Complete proofs of the six selected theorems, for every fixed real d > 1. The
+    conditions on the shifts are part of the statements: finitely many sequences,
+    converging to distinct and pairwise non-conjugate points of the unit circle, real if
+    the limit is real, with convergent radial offsets √n(|z|² - 1), or on the circle of
+    radius √(λ/d). No result from the literature is assumed. The statements contain no
+    rate of convergence and no explicit formula for the limit laws. The library also
+    contains results on eigenvalues and eigenvector overlaps, which are not part of this
+    selection.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "GPT-6.3 Astra", "Claude Fable 5.2"]
+      framework: "Claude Code and Codex"
+      tool_setup: >-
+        AI agents with a local Lean toolchain. They developed the mathematical arguments,
+        wrote the Lean proofs and drafted the note, the README and this file.
+  notes: >-
+    The mathematics, the Lean proofs and the documentation were produced by AI systems
+    under the author's direction, in December 2026. The author checked the statements
+    and is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    For 1 ≤ n < d the edge probability d/n is replaced by one. If a graph
+    has no walk with k steps, the ratio of the numbers of walks with k+1 and k steps is
+    read as zero. Neither affects a limit.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["AI agents"]
+  notes: >-
+    AI agents that had not written them compared the statement file, the note and the README
+    with one another and with the Lean proof, and checked the references. No human expert
+    has refereed the proofs. Their correctness rests on the Lean kernel.
+
+alignment:
+  namespace: "SparseEdge.SingularValueLimits"
+  statements:
+    - source: "note/singular-values.pdf, Theorem 1"
+      lean: "SparseEdge.SingularValueLimits.edge_law_exists"
+      module: "SparseEdgeChallenge.SingularValues"
+      status: "proved"
+      note: "Existence and uniqueness. The parameter p is θ in the note."
+    - source: "note/singular-values.pdf, Theorem 1"
+      lean: "SparseEdge.SingularValueLimits.edge_law_proper"
+      module: "SparseEdgeChallenge.SingularValues"
+      status: "proved"
+      note: "Positive and finite first point, total weight equal to the sum of the weights."
+    - source: "note/singular-values.pdf, Theorem 2"
+      lean: "SparseEdge.SingularValueLimits.singular_values_deterministic_shift"
+      module: "SparseEdgeChallenge.SingularValues"
+      status: "proved"
+    - source: "note/singular-values.pdf, Theorem 3"
+      lean: "SparseEdge.SingularValueLimits.edge_universality_fails"
+      module: "SparseEdgeChallenge.SingularValues"
+      status: "proved"
+      note: "Stated for the points alone, without the total weight, which makes it stronger."
+    - source: "note/singular-values.pdf, Theorem 4"
+      lean: "SparseEdge.SingularValueLimits.singular_values_walk_counts"
+      module: "SparseEdgeChallenge.SingularValues"
+      status: "proved"
+      note: "Indices start at zero: X_j in Lean is X_(j+1) in the note."
+    - source: "note/singular-values.pdf, Theorem 5"
+      lean: "SparseEdge.SingularValueLimits.singular_values_perron_radius"
+      module: "SparseEdgeChallenge.SingularValues"
+      status: "proved"
+
+acknowledgements: "The proofs use Lean 4 and Mathlib."
