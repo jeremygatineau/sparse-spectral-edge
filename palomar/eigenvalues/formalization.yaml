@@ -1,0 +1,299 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Eigenvalues and eigenvector overlaps at the spectral edge of sparse random digraphs"
+  description: >-
+    Full edge universality of the eigenvalues fails for directed Erdős–Rényi graphs with
+    n vertices and fixed mean degree d>1. This extends our earlier result (the entry
+    singular-values in the same repository) on the small singular values of the shifted
+    adjacency matrix to the eigenvalues and the overlaps of their eigenvectors. For mean
+    degrees that grow at least like a small power of n, prior work proved edge
+    universality. At fixed mean degree, the edge of the spectrum has a random
+    displacement of the order of the eigenvalue spacing. It comes from the fluctuation
+    of the Perron eigenvalue λ of the adjacency matrix A, and it is the same at all
+    points of the unit circle, the edge of the spectrum of A/√d. At a fixed nonreal
+    point of the circle, the mean density of the limit, in units of the eigenvalue
+    spacing, is the Ginibre profile widened by the factor √(1+1/d). On the effective
+    edge, the circle of radius √(λ/d), edge universality holds up to a constant factor
+    in the scale: apart from this factor, the displacement is the only part of the limit
+    that is not universal. This includes the overlaps of the eigenvectors away from the
+    real axis. Their joint limit appears to be new even for Ginibre matrices. The entry
+    also contains the limits in the directions ±1, which on the effective edge are those
+    of real Ginibre matrices, and a comparison with the giant strong component. With
+    high probability it has the same eigenvalues at the edge, and its small singular
+    values are those of the graph times a constant, to leading order.
+  authors:
+    - "Jeremy Gatineau"
+  responsible_maintainers:
+    - "Jeremy Gatineau"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60B20", "15B52", "05C80", "60F05"]
+
+sources:
+  - title: "Eigenvalues and eigenvector overlaps at the spectral edge of sparse random digraphs"
+    type: "original-proof"
+    relationship: "other"
+    location: "note/eigenvalues.pdf"
+    note: >-
+      First presented in this repository. The note states the results and outlines the
+      proof. A literature search on 30 December 2026 found no earlier limit law for the
+      eigenvalues of a directed graph of fixed mean degree at this scale, no earlier proof
+      that edge universality fails for them, no earlier statement of the joint limit of all
+      overlaps in a window at the edge, and no earlier comparison of the small singular
+      values of a sparse directed graph with those of its giant component.
+  - title: "The distribution of overlaps between eigenvectors of Ginibre matrices"
+    authors: ["Paul Bourgade", "Guillaume Dubach"]
+    id: "arXiv:1801.01219"
+    location: "Theorem 2.2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The law of a diagonal overlap given all eigenvalues. It is used for the positivity
+      of the overlaps in the limit. The library proves it, following their proof. It is not
+      among the selected theorems.
+  - title: "Progress on the study of the Ginibre ensembles I: GinUE"
+    authors: ["Sung-Soo Byun", "Peter J. Forrester"]
+    id: "arXiv:2211.16223"
+    location: "Proposition 2.4, (2.19), and Remark 2.5, (2.28)"
+    relationship: "background"
+    note: >-
+      The limit at the edge of the correlation kernel of complex Ginibre matrices, and its
+      diagonal. The first is the known part of edge_law_exists (the eigenvalues alone) and
+      of edge_process_exists (complex matrices). The second is the known part of
+      edge_mean_density (the density of the Ginibre edge laws).
+  - title: "Determinantal random point fields"
+    authors: ["Alexander Soshnikov"]
+    id: "arXiv:math/0002099"
+    location: "Theorems 4 and 5"
+    relationship: "background"
+    note: >-
+      Convergence of the kernels of determinantal processes gives convergence in law
+      (Theorem 5), for the known parts of edge_law_exists and edge_process_exists. A process
+      with a kernel of infinite trace has infinitely many points, and no two points coincide
+      (Theorem 4), for the known part of edge_law_proper.
+  - title: "The Ginibre ensemble of real random matrices and its scaling limits"
+    authors: ["Alexei Borodin", "Christopher D. Sinclair"]
+    id: "arXiv:0805.2986"
+    location: "Theorems 12 and C.1(2)"
+    relationship: "background"
+    note: >-
+      The limits of the correlation functions of the eigenvalues at the edge, for real
+      matrices of even size at the points 1 and -1 (Theorem 12) and for complex matrices
+      (Theorem C.1(2)). They are the known part of edge_process_exists. Real matrices of odd
+      size, and convergence in law for real matrices, are not contained in them.
+  - title: "Birth of a strongly connected giant in an inhomogeneous random digraph"
+    authors: ["M. Bloznelis", "F. Götze", "J. Jaworski"]
+    id: "arXiv:0911.3013"
+    location: "Theorem 1"
+    relationship: "background"
+    note: >-
+      For one type of vertices: the largest strong component has (1-ρ)²n + o(n) vertices and
+      all others have o(n), where ρ is the extinction probability. This is the known part of
+      giant_component, together with the two sources that follow.
+  - title: "The phase transition in the evolution of random digraphs"
+    authors: ["Tomasz Łuczak"]
+    id: "doi:10.1002/jgt.3190140210"
+    location: "Theorem 1, as quoted in arXiv:2412.01086, Theorem 2.3"
+    relationship: "background"
+    note: >-
+      With high probability one strong component has linear size, and all others are single
+      vertices or cycles, shorter than any given function that tends to infinity. This is the
+      known part of giant_component. The Lean theorem has a logarithmic bound instead.
+  - title: "Asymptotic distribution of the numbers of vertices and arcs of the giant strong component in sparse random digraphs"
+    authors: ["Boris Pittel", "Daniel Poole"]
+    id: "arXiv:1405.4022"
+    location: "Section 1.1 and Theorem 1.1"
+    relationship: "background"
+    note: >-
+      Section 1.1 states the theorems of Karp and Łuczak on giant_component, with all other
+      components bounded in probability. Theorem 1.1 is a central limit theorem for the size.
+  - title: "Eigenvector statistics in non-Hermitian random matrix ensembles"
+    authors: ["J. T. Chalker", "B. Mehlig"]
+    id: "arXiv:cond-mat/9809090"
+    relationship: "background"
+    note: "Introduced the overlaps and computed their means for complex Ginibre matrices."
+  - title: "On statistics of bi-orthogonal eigenvectors in real and complex Ginibre ensembles: combining partial Schur decomposition with supersymmetry"
+    authors: ["Yan V. Fyodorov"]
+    id: "arXiv:1710.04699"
+    location: "Theorem 2.3 and (2.25)"
+    relationship: "background"
+    note: "Joint density of one eigenvalue and its diagonal overlap for complex Ginibre matrices, with its limit at the edge."
+  - title: "On the determinantal structure of conditional overlaps for the complex Ginibre ensemble"
+    authors: ["Gernot Akemann", "Roger Tribe", "Athanasios Tsareas", "Oleg Zaboronski"]
+    id: "arXiv:1903.09016"
+    location: "Corollary 2"
+    relationship: "background"
+    note: >-
+      Limits at the edge of the means of diagonal and off-diagonal overlaps, given finitely
+      many eigenvalues. The mean diagonal overlap at the edge was found before by Walters
+      and Starr (arXiv:1409.4494, Corollary 4.3).
+  - title: "Universality for diagonal eigenvector overlaps of non-Hermitian random matrices"
+    authors: ["Mohammed Osman"]
+    id: "arXiv:2409.16144"
+    location: "Theorem 1.1"
+    relationship: "background"
+    note: "Joint law of one eigenvalue and its diagonal overlap, in the bulk and at the edge, for dense matrices with independent entries."
+  - title: "Edge universality for non-Hermitian random matrices"
+    authors: ["Giorgio Cipolloni", "László Erdős", "Dominik Schröder"]
+    id: "arXiv:1908.00969"
+    location: "Theorem 1"
+    relationship: "background"
+    note: "The Ginibre limit of the eigenvalues at the edge for dense matrices with independent entries."
+  - title: "Edge universality of sparse Erdős–Rényi digraphs"
+    authors: ["Yukun He"]
+    id: "arXiv:2304.04723"
+    location: "Theorem 1.1"
+    relationship: "background"
+    note: "The Ginibre limit of the eigenvalues at the edge when the mean degree grows at least like a small power of n."
+  - title: "The spectral edge of sparse directed Erdős–Rényi graphs"
+    authors: ["Simon Coste", "Yizhe Zhu"]
+    id: "arXiv:2609.18369"
+    location: "Theorem 1 and Corollary 2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The outer radius of the support of the limiting eigenvalue law of the same matrices, and the moduli of the leading eigenvalues. Not used in the proofs."
+  - title: "The transitive closure of a random digraph"
+    authors: ["Richard M. Karp"]
+    id: "doi:10.1002/rsa.3240010106"
+    relationship: "background"
+    note: >-
+      The original source for the size of the giant strong component, (1-ρ)²n to leading
+      order, for giant_component. The Lean theorem has only a linear lower bound for the size.
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000135"
+    relationship: "independent"
+    note: >-
+      Coste and Zhu, for the same matrices: existence, uniqueness and support of the
+      limiting eigenvalue law and convergence of the moduli of the leading eigenvalues.
+      It has no limit law at the scale of single eigenvalues. The present library does not
+      depend on it.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-09-000001"
+    relationship: "independent"
+    note: >-
+      Contains an earlier Lean proof of the eigenvalue density of complex Ginibre matrices
+      and of the change of variables to the Schur form. The present library proves both
+      again, as steps towards the theorem of Bourgade and Dubach.
+  - id: "https://github.com/hanyi162013-Yihan/ginibre-correlation-identities-lean"
+    relationship: "independent"
+    note: "Contains an earlier Lean proof of the eigenvalue density of complex Ginibre matrices, starting from the matrix entries."
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "independent"
+    note: >-
+      Contains earlier Lean proofs of the eigenvalue density of complex Ginibre matrices
+      and of the change of variables to the Schur form (pull requests 46048, 64272 and 65402).
+  - id: "https://github.com/google-deepmind/formal-papers-2024"
+    relationship: "independent"
+    note: >-
+      The entry for arXiv:2405.02103 (Crumpton and Würfel) proves the limit at the edge of
+      the mean diagonal overlap for elliptic Ginibre matrices, starting from the formula
+      at finite size.
+
+status:
+  scope: >-
+    Complete proofs of the ten selected theorems, for every fixed real d > 1. The
+    conditions on the points are part of the statements: finitely many sequences,
+    converging to distinct and pairwise non-conjugate points of the unit circle, real if
+    the limit is real. At deterministic points √n(|z|² - 1) has to converge. On the circle
+    of radius √(λ/d), and in the theorem for all directions, their modulus is exactly one
+    before scaling. The theorem on the singular values of the giant component needs only
+    one sequence z with ||z| - 1| ≤ n^(-α) for some α > 0. Overlaps and ordered lists are
+    treated at nonreal limits only. The failure of edge universality is proved at nonreal
+    points only, for the points alone and for complex Ginibre laws. The mean density is
+    that of the limit law, and the convergence of the mean densities of the graph is not
+    stated. At real limits, and for the giant component, the convergence is that of sums of
+    smooth test functions with compact support. No result from the literature is assumed.
+    The statements contain no rate of convergence and no formula for the limit law of the
+    overlaps. For the size of the giant component they contain a linear lower bound and not
+    its known limit. The library also contains the limit law of the small singular values,
+    which is a separate entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "GPT-6.3 Astra", "Claude Fable 5.2"]
+      framework: "Claude Code and Codex"
+      tool_setup: >-
+        AI agents with a local Lean toolchain. They developed the mathematical arguments,
+        wrote the Lean proofs and drafted the note, the README and this file.
+  notes: >-
+    The mathematics, the Lean proofs and the documentation were produced by AI systems
+    under the author's direction, in December 2026. The author checked the statements
+    and is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    For 1 ≤ n < d the edge probability d/n is replaced by one. The spectral projector is
+    written with the adjugate matrix and is zero at a multiple eigenvalue. The lists are
+    infinite sequences, and the entries with an index of at least n are zero. Eigenvalues
+    at the same distance from the center are listed in some fixed order. A singular value
+    with a number beyond the size of the matrix is read as the largest one. None of this
+    affects a limit.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["AI agents"]
+  notes: >-
+    AI agents that had not written them compared the statement file, the note and the README
+    with one another and with the Lean proof, and checked the references. No human expert
+    has refereed the proofs. Their correctness rests on the Lean kernel.
+
+alignment:
+  namespace: "SparseEdge.EigenvalueLimits"
+  statements:
+    - source: "note/eigenvalues.pdf, Theorem 1"
+      lean: "SparseEdge.EigenvalueLimits.edge_law_exists"
+      module: "SparseEdgeChallenge.Eigenvalues"
+      status: "proved"
+      note: "Existence and uniqueness of the limit law, for every real p. Known for the eigenvalues alone: arXiv:2211.16223, Proposition 2.4, with arXiv:math/0002099, Theorem 5."
+    - source: "note/eigenvalues.pdf, Theorem 1"
+      lean: "SparseEdge.EigenvalueLimits.edge_law_proper"
+      module: "SparseEdgeChallenge.Eigenvalues"
+      status: "proved"
+      note: "Infinitely many points at strictly increasing distances, and positive diagonal overlaps. Known: infinitely many points, no two equal, arXiv:math/0002099, Theorem 4."
+    - source: "note/eigenvalues.pdf, Theorem 2"
+      lean: "SparseEdge.EigenvalueLimits.eigenvalues_deterministic_shift"
+      module: "SparseEdgeChallenge.Eigenvalues"
+      status: "proved"
+    - source: "note/eigenvalues.pdf, Theorem 3"
+      lean: "SparseEdge.EigenvalueLimits.edge_mean_density"
+      module: "SparseEdgeChallenge.Eigenvalues"
+      status: "proved"
+      note: "The two mean densities, stated as the means of sums of measurable nonnegative functions over the points. The one for the Ginibre laws is known: arXiv:2211.16223, Remark 2.5, (2.28)."
+    - source: "note/eigenvalues.pdf, Theorem 3"
+      lean: "SparseEdge.EigenvalueLimits.edge_universality_fails"
+      module: "SparseEdgeChallenge.Eigenvalues"
+      status: "proved"
+    - source: "note/eigenvalues.pdf, Theorem 4"
+      lean: "SparseEdge.EigenvalueLimits.eigenvalues_perron_radius"
+      module: "SparseEdgeChallenge.Eigenvalues"
+      status: "proved"
+    - source: "note/eigenvalues.pdf, Theorem 5"
+      lean: "SparseEdge.EigenvalueLimits.edge_process_exists"
+      module: "SparseEdgeChallenge.Eigenvalues"
+      status: "proved"
+      note: "Existence of the two point processes in the theorem. Known: the limits of the correlation functions, arXiv:0805.2986, Theorem C.1(2) for complex matrices and Theorem 12 for real matrices of even size."
+    - source: "note/eigenvalues.pdf, Theorems 5 and 6(iii)"
+      lean: "SparseEdge.EigenvalueLimits.eigenvalues_all_directions"
+      module: "SparseEdgeChallenge.Eigenvalues"
+      status: "proved"
+      note: "Each test function has a direction, a center, and the graph or the giant component as its matrix."
+    - source: "note/eigenvalues.pdf, Theorem 6(i) and (ii)"
+      lean: "SparseEdge.EigenvalueLimits.giant_component"
+      module: "SparseEdgeChallenge.Eigenvalues"
+      status: "proved"
+      note: "Part (ii) is known in a stronger form: arXiv:0911.3013, Theorem 1, and doi:10.1002/jgt.3190140210, Theorem 1."
+    - source: "note/eigenvalues.pdf, Theorem 7"
+      lean: "SparseEdge.EigenvalueLimits.giant_singular_values"
+      module: "SparseEdgeChallenge.Eigenvalues"
+      status: "proved"
+      note: "Indices start at zero: s_k in Lean is s_(k+1) in the note."
+
+acknowledgements: "The proofs use Lean 4 and Mathlib."

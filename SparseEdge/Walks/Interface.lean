@@ -1,6 +1,6 @@
 module
 
-public import SparseEdge.Rate.C09
+public import SparseEdge.Rate.Microscopic
 public import SparseEdge.Walks.Statistic
 
 @[expose] public section

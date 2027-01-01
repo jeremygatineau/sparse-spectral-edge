@@ -12,7 +12,7 @@ public import SparseEdge.Walks.LimitWaves
 `walk_limit` is the joint limit. Take a sequence of sizes on which the configurations at all shifts and the
 growth rate of the number of walks (`walkState`) converge in law. Then there is a pair (P,S) with P Gaussian of
 variance 1/(d-1) and E|P-S|² ≤ d⁻ᵏ/(d-1), S is the limit of the growth rate, and given (P,S) the configurations are
-independent with the laws of `C09_process`. Every sequence of sizes contains such a sequence (`walk_subseq`).
+independent with the laws of `microscopic_process`. Every sequence of sizes contains such a sequence (`walk_subseq`).
 
 The pair comes from the thinned matrices (`walk_pair`). The growth rate is replaced by the walk statistic
 (`growth_swap`), the removed edges by Gaussian noise (`WalkReplacement`), and the rest is `mixture_of_pair`. The two inputs that are
@@ -109,7 +109,7 @@ variable [DecidableEq Γ] [Nonempty Γ]
 
 /-- **The joint limit with the number of walks**. Along every sequence φ of sizes on which
 the configurations and the growth rate of the number of walks converge in law, the limit is the mixture of the laws of
-`C09_process` over a pair (P,S). Here P is Gaussian with variance 1/(d-1), E|P-S|² ≤ d⁻ᵏ/(d-1), and S is the limit of
+`microscopic_process` over a pair (P,S). Here P is Gaussian with variance 1/(d-1), E|P-S|² ≤ d⁻ᵏ/(d-1), and S is the limit of
 the growth rate. The shifts are near the unit circle at offsets with limits p, and real at real directions. That the
 directions are distinct and not conjugate enters only through `WalkInputs`. -/
 theorem walk_limit {d : ℝ≥0} (hd : 1 < (d:ℝ)) (z : Γ → ℕ → ℂ) (v : Γ → ℂ)
@@ -179,7 +179,7 @@ theorem walk_subseq {d : ℝ≥0} (hd : 1 < (d:ℝ)) (z : Γ → ℕ → ℂ) (v
       Tendsto (fun i => sparseLaw d (φ (ψ i)) (walkState d scale z k (φ (ψ i)))) atTop (𝓝 ν) := by
   have d0 : (0:ℝ) < d := zero_lt_one.trans hd
   have clouds := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _
-    (C09_process hd z v hv converges distinct real lim).1 continuous_fst
+    (microscopic_process hd z v hv converges distinct real lim).1 continuous_fst
   obtain ⟨C, hC⟩ := (sparse_second_moment d0 k).bddAbove_range
   have square := tight_of_square (P := fun i => bernoulliMatrix (φ i) (edgeProb (d:ℝ).toNNReal (φ i)))
     (X := fun i => walkStat d (d/(φ i : ℕ)) k) (C := C) fun i => hC ⟨φ i, rfl⟩

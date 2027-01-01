@@ -10,10 +10,10 @@ audit:
 	bash tools/audit.sh
 
 comparator:
-	bash tools/comparator.sh
+	set -e; for f in palomar/*/comparator.json; do bash tools/comparator.sh $$f; done
 
 lean-replay:
 	bash tools/lean_replay/replay.sh
 
 note:
-	cd note && SOURCE_DATE_EPOCH=0 $(or $(TECTONIC),tectonic) -Z deterministic-mode singular-values.tex
+	set -e; cd note; for f in singular-values eigenvalues; do SOURCE_DATE_EPOCH=0 $(or $(TECTONIC),tectonic) -Z deterministic-mode $$f.tex; done

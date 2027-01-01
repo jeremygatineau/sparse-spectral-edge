@@ -17,7 +17,7 @@ statements about this one property.
 * `balanced_of_mean`: at widths far above the critical one the variance bound for the trace reduces the
   property to the discrepancy of the mean.
 * `count_of_balanced`: if all fixed multiples of `a` are balanced, the number of singular values below `a_n`,
-  divided by `n a_n^(4/3)`, converges to the constant of C08.
+  divided by `n a_n^(4/3)`, converges to `3√3/(4π) c^(-1/3)`.
 
 The admissible sequences are collected in `Width`: they vanish and their mass `n a_n^(4/3)` diverges. The power
 `n^(-3/4)` (`edgeWidth`) is the critical case. -/

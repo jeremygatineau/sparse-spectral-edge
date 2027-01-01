@@ -1,6 +1,6 @@
 module
 
-public import SparseEdge.Rate.C09
+public import SparseEdge.Rate.Microscopic
 public import SparseEdge.Process.GinibreEdge
 
 @[expose] public section
@@ -8,7 +8,7 @@ public import SparseEdge.Process.GinibreEdge
 
 /-! # The random edge in terms of Ginibre matrices
 
-Let A be the n×n matrix of independent Bernoulli(d/n) entries, d > 1 fixed, and c = d/(d-1). `C09_ginibre` is the limit theorem
+Let A be the n×n matrix of independent Bernoulli(d/n) entries, d > 1 fixed, and c = d/(d-1). `random_edge_limit` is the limit theorem
 on the unit circle. For finitely many distinct points v_r of the unit circle, no two conjugate, the configurations
 
   {c^(-1/4) n^(3/4) s_j(A/√d - v_r I)}_j
@@ -18,8 +18,8 @@ independent, and each has the Ginibre edge law `ginibreEdge` with parameter P/�
 otherwise. By `ginibre_edge` this is the limit law of {m^(3/4) s_j(G/√m - ζ_m I)} for a Gaussian matrix G and
 |ζ_m|² = 1 - P/√(cm).
 
-`C09_ginibre_joint` is the full statement, with shifts at distance O(1/√n) from the circle
-and jointly with the number of edges. Both are `C09_process` with the points divided by c^(1/4). -/
+`random_edge_joint` is the full statement, with shifts at distance O(1/√n) from the circle
+and jointly with the number of edges. Both are `microscopic_process` with the points divided by c^(1/4). -/
 open MeasureTheory ProbabilityTheory Matrix Finset Filter Topology
 open scoped NNReal ComplexConjugate
 noncomputable section
@@ -33,7 +33,7 @@ open Process Replace SingularValues
 def edgeMatrix (d : ℝ) (z : ℂ) {n : ℕ} (A : Sample n) : Matrix (Fin n) (Fin n) ℂ :=
   (((d/(d-1))^(-(1/4):ℝ)*(n:ℝ)^(3/4:ℝ) : ℝ) : ℂ) • shifted d z A
 
-/-- It is the matrix of `C09_process` divided by c^(1/4). -/
+/-- It is the matrix of `microscopic_process` divided by c^(1/4). -/
 lemma edgeMatrix_eq {Γ : Type*} (d : ℝ) (z : Γ → ℕ → ℂ) (n : ℕ) (r : Γ) (A : Sample n) :
     edgeMatrix d (z r n) A = (((d/(d-1))^(-(1/4):ℝ) : ℝ) : ℂ) • scaled d scale z n r A := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -119,7 +119,7 @@ lemma mixtureOf_rescale {d : ℝ} (hd : 1 < d) (v : Γ → ℂ) (w : Γ → ℝ)
   congr 2
   exact funext fun r => congrArg Subtype.val (gaussLaw_ginibre (v r) (x.1-w r) (ratio_pos hd))
 
-/-- The limit law of `C09_process` in terms of the Ginibre edge laws. -/
+/-- The limit law of `microscopic_process` in terms of the Ginibre edge laws. -/
 lemma sparseLimit_rescale {d : ℝ} (hd : 1 < d) (v : Γ → ℂ) (w : Γ → ℝ) :
     (sparseLimit w (fun r => symmetry_kind (v r)) hd).map (rescale d) = randomEdgeJoint d v w :=
   mixtureOf_rescale hd v w _
@@ -179,7 +179,7 @@ variable [Nonempty Γ]
 the unit circle, no two conjugate, with real z_{r,n} at real v_r, and √n(|z_{r,n}|²-1) → w_r. Then the configurations
 {c^(-1/4) n^(3/4) s_j(A/√d-z_{r,n} I)} and the centered number of edges H_n = (∑ A_ij-nd)/√(nd) converge jointly in law
 to `randomEdgeJoint`. The least singular values and H_n converge jointly to the first points and H. -/
-theorem C09_ginibre_joint {d : ℝ≥0} (hd : 1 < (d:ℝ))
+theorem random_edge_joint {d : ℝ≥0} (hd : 1 < (d:ℝ))
     (z : Γ → ℕ → ℂ) (v : Γ → ℂ) (hv : ∀ r, ‖v r‖ = 1)
     (converges : ∀ r, Tendsto (z r) atTop (𝓝 (v r)))
     (distinct : ∀ r l, r ≠ l → v r ≠ v l ∧ v r ≠ conj (v l))
@@ -196,7 +196,7 @@ theorem C09_ginibre_joint {d : ℝ≥0} (hd : 1 < (d:ℝ))
       (𝓝 (randomEdgeJoint d v w)) := by
     rw [← sparseLimit_rescale hd]
     refine (ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _
-      (C09_process hd z v hv converges distinct real lim).1 (continuous_rescale d)).congr fun n => ?_
+      (microscopic_process hd z v hv converges distinct real lim).1 (continuous_rescale d)).congr fun n => ?_
     refine Subtype.ext ((Measure.map_map (continuous_rescale d).measurable .of_discrete).trans ?_)
     simp only [Function.comp_def, rescale, sparseState, ← cloud_dilate l0, ← edgeMatrix_eq]; rfl
   refine ⟨first, ?_⟩
@@ -215,7 +215,7 @@ theorem C09_ginibre_joint {d : ℝ≥0} (hd : 1 < (d:ℝ))
     simp only [Function.comp_def, cloud_first]; rfl
 
 /-- The joint limit in one law, retaining the configurations, their least points and the score. -/
-theorem C09_ginibre_full {d : ℝ≥0} (hd : 1 < (d:ℝ))
+theorem random_edge_full {d : ℝ≥0} (hd : 1 < (d:ℝ))
     (z : Γ → ℕ → ℂ) (v : Γ → ℂ) (hv : ∀ r, ‖v r‖ = 1)
     (converges : ∀ r, Tendsto (z r) atTop (𝓝 (v r)))
     (distinct : ∀ r l, r ≠ l → v r ≠ v l ∧ v r ≠ conj (v l))
@@ -225,7 +225,7 @@ theorem C09_ginibre_full {d : ℝ≥0} (hd : 1 < (d:ℝ))
       ((fun r => cloud (edgeMatrix d (z r n) A), fun r => ⨅ j, singularValues (edgeMatrix d (z r n) A) j,
         score d (d/n) A) : (Γ → Cloud) × (Γ → ℝ) × ℝ)) atTop
       (𝓝 ((randomEdgeJoint d v w).map fun y => (y.1, fun r => (y.1 r).first, y.2))) := by
-  have first := (C09_ginibre_joint hd z v hv converges distinct real lim).1
+  have first := (random_edge_joint hd z v hv converges distinct real lim).1
   have pc (r) : Continuous fun y : State Γ => y.1 r := (continuous_apply r).comp continuous_fst
   have open_ : IsOpen {y : State Γ | ∀ r, 0 < (y.1 r).pt 0} := by
     rw [Set.ofPred_forall]
@@ -245,7 +245,7 @@ circle, no two conjugate. Then the configurations {c^(-1/4) n^(3/4) s_j(A/√d-v
 `randomEdge d v`: there is one P ~ N(0, 1/(d-1)), and given P the configurations are independent with the Ginibre edge
 laws of parameter P/√c. The least singular values converge jointly to the first points of the limit, and these are
 almost surely positive. -/
-theorem C09_ginibre {d : ℝ≥0} (hd : 1 < (d:ℝ)) (v : Γ → ℂ) (hv : ∀ r, ‖v r‖ = 1)
+theorem random_edge_limit {d : ℝ≥0} (hd : 1 < (d:ℝ)) (v : Γ → ℂ) (hv : ∀ r, ‖v r‖ = 1)
     (distinct : ∀ r l, r ≠ l → v r ≠ v l ∧ v r ≠ conj (v l)) :
     Tendsto (fun n => sparseLaw d n fun A r => cloud (edgeMatrix d (v r) A)) atTop (𝓝 (randomEdge d v)) ∧
     Tendsto (fun n => sparseLaw d n fun A r => ⨅ j, singularValues (edgeMatrix d (v r) A) j) atTop
@@ -254,7 +254,7 @@ theorem C09_ginibre {d : ℝ≥0} (hd : 1 < (d:ℝ)) (v : Γ → ℂ) (hv : ∀ 
   have mf : Measurable Cloud.first := (((Cloud.continuous_pt 0).measurable.inv).sub_const 1).sqrt
   have mF : Measurable fun (y : Γ → Cloud) r => (y r).first :=
     Measurable.of_eval fun r => mf.comp (measurable_pi_apply r)
-  obtain ⟨a, b⟩ := C09_ginibre_joint hd (fun r _ => v r) v hv (fun _ => tendsto_const_nhds) distinct
+  obtain ⟨a, b⟩ := random_edge_joint hd (fun r _ => v r) v hv (fun _ => tendsto_const_nhds) distinct
     (fun _ h _ => h) (w := fun _ => 0) (fun r => by simp [hv])
   rw [← randomEdge_fst hd]
   refine ⟨?_, ?_, ?_⟩

@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor}
+\definecolor{accent}{HTML}{006965}
+\usepackage[colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\lean}{\begingroup\small\catcode`\_=12 \leanaux}
+\newcommand{\leanaux}[1]{\nolinkurl{#1}\endgroup}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\title{Eigenvalues and eigenvector overlaps\\ at the spectral edge of sparse random digraphs}
+\author{Jeremy Gatineau}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Full edge universality of the eigenvalues fails for directed Erd\H os--R\'enyi graphs with $n$ vertices and fixed mean degree $d>1$. This extends our earlier result \cite{sv} on the small singular values of the shifted adjacency matrix to the eigenvalues and the overlaps of their eigenvectors. For mean degrees that grow at least like a small power of $n$, prior work proved edge universality. At fixed mean degree, the edge of the spectrum has a random displacement of the order of the eigenvalue spacing. It comes from the fluctuation of the Perron eigenvalue $\lambda$ of the adjacency matrix $A$, and it is the same at all points of the unit circle, the edge of the spectrum of $A/\sqrt d$. At a fixed nonreal point of the circle, the mean density of the limit, in units of the eigenvalue spacing, is the Ginibre profile widened by the factor $\sqrt{1+1/d}$. On the effective edge, the circle of radius $\sqrt{\lambda/d}$, edge universality holds up to a constant factor in the scale: apart from this factor, the displacement is the only part of the limit that is not universal. This includes the overlaps of the eigenvectors away from the real axis. Their joint limit appears to be new even for Ginibre matrices. The proofs are verified in Lean. This note states the results and outlines the proof.
+\end{abstract}
+
+\section{Introduction}
+Let $X$ be an $n\times n$ matrix with independent entries of variance $1/n$. \emph{Edge universality} is the statement that, at every point $z$ of the unit circle, the rescaled eigenvalues $\sqrt n\,\bar z(x-z)$, with $x$ running over the eigenvalues of $X$, have the same limiting point process as those of a real or complex Ginibre matrix at the same point. Cipolloni, Erd\H os and Schr\"oder proved it for i.i.d.\ centered entries with finite moments \cite[Theorem 1]{ces}, and He for directed Erd\H os--R\'enyi graphs with mean degree between $n^\tau$ and $n/2$, for any fixed $\tau>0$ \cite[Theorem 1.1]{he}. For undirected graphs, by contrast, it already fails for mean degrees between $n^{\varepsilon}$ and $n^{1/3-\varepsilon}$ \cite[Theorem 1.4]{hly}, \cite[Theorem 1.2]{hk}. For directed graphs of fixed mean degree $d>1$, with adjacency matrix $A$, we prove that it fails at every nonreal point of the circle, even if the scale is changed by a constant factor. For the small singular values of $A/\sqrt d-z$ at a single point $z$, this was proved in \cite{sv}. The eigenvalues near $z$ are not determined by these singular values: they depend jointly on the singular values at all points near $z$.
+
+The eigenvalues of $A/\sqrt d$ fill the unit disk apart from one near $\sqrt d$. A Ginibre matrix has independent standard Gaussian entries, divided by the square root of its size.
+
+\paragraph{The displacement.} The Perron eigenvalue $\lambda$ of $A$, its spectral radius, is close to $d$, and $P_n=\sqrt n\,(\lambda/d-1)$ converges in law to a Gaussian variable $P$ of variance $1/(d-1)$. The eigenvalues near any given point of the unit circle are displaced with $\lambda$, by about $P_n/(2\sqrt n)$ in the radial direction. This is the order of their spacing. The limit at a fixed point of the circle is therefore a mixture of Ginibre limits with different shifts. At nonreal points the mixture is visible in the mean density. Let $x$ be the signed distance from the circle, positive outside, in units of $n^{-1/2}$ for Ginibre matrices of size $n$ and of $\sqrt{c/n}$ for the graph, where $c=d/(d-1)$. The mean densities of the limits are
+\[
+ \frac1{2\pi}\operatorname{erfc}\bigl(\sqrt2\,x\bigr)\ \text{ for complex Ginibre matrices,}\qquad
+ \frac1{2\pi}\operatorname{erfc}\Bigl(\frac{\sqrt2\,x}{\sqrt{1+1/d}}\Bigr)\ \text{ for the graph,}
+\]
+with $\operatorname{erfc}(y)=\frac2{\sqrt\pi}\int_y^\infty e^{-t^2}\,dt$. The edge of the graph has the same profile, but it is wider. As $d\to\infty$ the difference tends to zero.
+
+\paragraph{The effective edge.} The displacement is one number per graph, the same at all points of the circle, and it is determined by $\lambda$. On the circle of effective radius $\sqrt{\lambda/d}\approx1+P_n/(2\sqrt n)$ it is compensated, and the limits are the unshifted Ginibre limits. They are independent of $P$. All limits are joint at finitely many points of the circle, no two of them complex conjugate. So the position of the edge is the only part of the limit that is not universal, apart from the constant factor $\sqrt c$ in the spacing and in the overlaps.
+
+\paragraph{Overlaps.} The matrix $A$ is in general not normal, so its eigenvectors are not orthogonal, and the eigenvalues can be very sensitive to small changes of the matrix. This is measured by the overlaps of the eigenvectors. The overlap of an eigenvalue with itself is the square of its condition number, and near nonreal points of the edge it is of order $\sqrt n$. Prior work at the edge concerned a single diagonal overlap \cite[Theorem 2.3]{fyo}, \cite[Theorem 1.1]{osm}, \cite[Corollary 4.3]{ws} or conditional means \cite[Corollary 2]{attz}. We prove that the overlaps of all pairs of eigenvalues near a nonreal point have a joint limit, first for Ginibre matrices and then for the graph.
+
+\paragraph{The giant component.} A positive fraction of the vertices lies outside the giant strong component \cite{karp}, \cite[Theorem 1]{bgj}. Metz, Neri and Rogers attribute the continuous part of the spectrum to the giant component \cite[Section 4.2]{mnr}. At the edge we prove an exact form: with high probability, the graph and its giant component have the same eigenvalues there. The small singular values of $A/\sqrt d-z$, for $z$ near the circle, do depend on the other vertices, but only through a constant. Those of the giant component are larger by the factor $1/(1-\rho)$ to leading order, where $\rho$ is the extinction probability of the branching process with Poisson($d$) offspring.
+
+\section{Results}
+The entries of $A$ are independent, loops included, and equal to one with probability $d/n$. The Perron eigenvalue $\lambda$ is the spectral radius of $A$. Let
+\[
+ P_n=\sqrt n\,(\lambda/d-1),\qquad H_n=\frac{\sum_{ij}A_{ij}-nd}{\sqrt{nd}},\qquad c=\frac d{d-1}.
+\]
+The number $H_n$ is the normalized fluctuation of the number of edges.
+
+\paragraph{Overlaps and windows.} A simple eigenvalue $x$ of a matrix has the spectral projector $\Pi_x=v_x\ell_x^*$, where $v_x$ and $\ell_x$ are right and left eigenvectors with $\ell_x^*v_x=1$. The overlap of two eigenvalues is
+\[
+ O_{xy}=\operatorname{Tr}\Pi_x\Pi_y^*=(\ell_x^*\ell_y)(v_y^*v_x),\qquad O_{xx}=\|\ell_x\|^2\|v_x\|^2 .
+\]
+A \emph{window} at a point $w$ is the list of all eigenvalues in the order of their distances from $w$, moved and rescaled, together with the matrix of all their overlaps, divided by a constant. Windows converge if the $k$ nearest eigenvalues converge jointly with their $k\times k$ overlap matrix, for every $k$.
+
+\begin{theorem}[Ginibre edge laws; for the points alone {\cite[Proposition 2.4]{bf}, \cite[Theorem 5]{sosh}}]\label{gin}
+Let $G_m$ be an $m\times m$ matrix of independent standard circular complex Gaussian entries. For every real $p$ the windows of $G_m/\sqrt m$ at $\zeta_m$, with points $\sqrt m\,\bar\zeta_m(x-\zeta_m)$ and overlaps divided by $\sqrt m$, have a limit law $\EE_p$ for all $\zeta_m$ with $\sqrt m\,(1-|\zeta_m|^2)\to p$. Under $\EE_p$, almost surely, the moduli of the points are strictly increasing and tend to infinity, and all diagonal overlaps are positive.
+\end{theorem}
+
+The law $\EE_0$ belongs to a point of the unit circle, and $\EE_p$ to a point at distance about $|p|/(2\sqrt m)$ from it, inside for $p>0$ and outside for $p<0$. For the points alone the limit is known. At $p=0$ the limit of the correlation kernel is \cite[Proposition 2.4, (2.19)]{bf} and \cite[Theorem C.1(2)]{bs}, and convergence of the kernels gives convergence in law of determinantal processes \cite[Theorem 5]{sosh}. A translation by $p/2$ gives the other $p$. That there are infinitely many points, no two of them equal, is contained in \cite[Theorem 4]{sosh}. The joint limit with all overlaps and the positivity in the limit are not in these sources. The proof of the positivity uses the law of a diagonal overlap at finite size \cite[Theorem 2.2]{bd}.
+
+\begin{theorem}[Deterministic points]\label{main}
+Let finitely many $z_{r,n}$ converge to distinct nonreal points $v_r$ of the unit circle, no two of them conjugate, with $\sqrt n\,(|z_{r,n}|^2-1)\to\Delta_r$. Let $W_{r,n}$ be the window of $A/\sqrt d$ at $z_{r,n}$ with points $\sqrt{n/c}\;\bar z_{r,n}(x-z_{r,n})$ and overlaps divided by $\sqrt{cn}$. Then
+\[
+ \bigl(P_n,\,H_n,\,(W_{r,n})_r\bigr)\Rightarrow\bigl(P,\,H,\,(W_r)_r\bigr).
+\]
+Here $(P,H)$ is a centered Gaussian pair with variances $1/(d-1)$ and $1$ and covariance $1/\sqrt d$. Given this pair the $W_r$ are independent with the laws $\EE_{(P-\Delta_r)/\sqrt c}$.
+\end{theorem}
+
+For a fixed nonreal $z$ on the unit circle, $\Delta=0$ and the limit is the mixture of the laws $\EE_{P/\sqrt c}$ over $P$. With edge universality, the points multiplied by $\sqrt c$, which are then $\sqrt n\,\bar z(x-z)$, would have the limit law of the points of $\EE_0$. By the next theorem this is false: for no constant factor in the scale, and for no $p$, is the limit law of the points that of the points of $\EE_p$.
+
+\begin{theorem}[Edge universality fails]\label{fail}
+Let $z$ be a nonreal point of the unit circle. For no constant $a>0$ and no real $p$ do the points $a\sqrt{n/c}\;\bar z(x-z)$ of $A/\sqrt d$, in the order of their distances from zero, converge in law to the points of $\EE_p$. For $a=1$ they have the limit law of Theorem~\ref{main}. The mean densities of the points at $\xi\in\mathbf C$ are
+\[
+ \frac1{2\pi}\operatorname{erfc}\Bigl(\sqrt2\,\bigl(\operatorname{Re}\xi-\tfrac p2\bigr)\Bigr)\ \text{ for }\EE_p,
+ \qquad
+ \frac1{2\pi}\operatorname{erfc}\Bigl(\frac{\sqrt2\,\operatorname{Re}\xi}{\sqrt{1+1/d}}\Bigr)\ \text{ for this limit law.}
+\]
+\end{theorem}
+
+The first density is known. For $p=0$ it is \cite[Remark 2.5, (2.28)]{bf}, and the other $p$ follow by translation. The second density and the failure of edge universality are proved here. The factor $a=\sqrt c$ gives the scale $\sqrt n$ of the introduction. The theorem compares the graph with complex Ginibre matrices. At nonreal points the limits of the correlation functions are the same for real Ginibre matrices of even size \cite[Theorem 13 and the remark after it]{bs}, so real matrices give no other candidate for the limit.
+
+\begin{theorem}[Effective radius]\label{own}
+Let $|z_{r,n}|=1$ in Theorem~\ref{main}, with the windows at $\sqrt{\lambda/d}\,z_{r,n}$ instead and with points $\sqrt{n/c}\;\bar z_{r,n}(x-\sqrt{\lambda/d}\,z_{r,n})$. Then the $W_r$ have the law $\EE_0$ and are independent of one another and of $(P,H)$.
+\end{theorem}
+
+\paragraph{Real points.} At $\pm1$ the limit is that of real Ginibre matrices, and it is stated for the eigenvalues alone. Let $\xi_{\mathbf C}$ and $\xi_{\mathbf R}$ be the limits of the point processes $\sum_x\delta_{\sqrt m(x-1)}$ over the eigenvalues $x$ of $G_m/\sqrt m$, for complex and for real Gaussian matrices. For complex matrices the limit is known, as stated after Theorem~\ref{gin}. For real matrices of even size Borodin and Sinclair found the limits of the correlation functions at $\pm1$ \cite[Theorem 12]{bs}. The proof here gives the existence of both processes for all sizes, with convergence in law. Convergence is that of the sums of finitely many smooth test functions with compact support.
+
+\begin{theorem}[All directions]\label{all}
+Let finitely many $z_{r,n}$ with $|z_{r,n}|=1$ converge to distinct $v_r$, no two of them conjugate, with $z_{r,n}$ real if $v_r=\pm1$. Then the point processes of the $\sqrt{n/c}\;\bar z_{r,n}(x-\sqrt{\lambda/d}\,z_{r,n})$ over the eigenvalues $x$ of $A/\sqrt d$ converge, jointly with $(P_n,H_n)$, to independent copies of $\xi_{\mathbf R}$ for $v_r=\pm1$ and of $\xi_{\mathbf C}$ otherwise, which are independent of $(P,H)$. The points $\sqrt{n/c}\;\bar z_{r,n}(x-z_{r,n})$ converge jointly with them to the same processes translated by $P/(2\sqrt c)$.
+\end{theorem}
+
+\paragraph{The giant component.} Let $\mathcal H$ be the set of the vertices whose strong component has more edges than vertices, and $A_{\mathcal H}$ the block of $A$ on this set. All other strong components are cycles and single vertices.
+
+\begin{theorem}[The giant component; for (ii) {\cite[Theorem 1]{bgj}, \cite[Theorem 2.3(2)]{han}}]\label{giant}
+\emph{(i)} In every graph, $A$ and $A_{\mathcal H}$ have the same eigenvalues of modulus greater than one, with the same multiplicities.
+
+\emph{(ii)} There is a constant $C$, and for every $\varepsilon>0$ a $\delta>0$, such that for large $n$, with probability at least $1-\varepsilon$, the set $\mathcal H$ is a single strong component with at least $\delta n$ vertices and all others have at most $C\log n$ vertices.
+
+\emph{(iii)} The limits in Theorem~\ref{all} also hold for the eigenvalues of $A_{\mathcal H}/\sqrt d$, jointly with those of $A/\sqrt d$ and with the same limiting processes.
+\end{theorem}
+
+Part (ii) is known in a stronger form. The largest strong component has $(1-\rho)^2n+o(n)$ vertices with high probability, with $\rho$ as below, and all others have $o(n)$ \cite[Theorem 1]{bgj}. The sizes of the others are bounded in probability \cite[Section 1.1]{pp}, and with high probability they are cycles and single vertices (\cite[Theorem 1]{luc}, quoted in \cite[Theorem 2.3(2)]{han}). Part (i) follows from the block triangular form of $A$. Part (iii) is proved here.
+
+Let $\rho<1$ be the smallest solution of $\rho=e^{-d(1-\rho)}$ in $[0,1]$, and let $g=1/(1-\rho)$.
+
+\begin{theorem}[Small singular values of the giant component]\label{sing}
+Let $\bigl||z_n|-1\bigr|\le n^{-\alpha}$ with $\alpha>0$. Let $s_1\le s_2\le\cdots$ be the singular values of $A/\sqrt d-z_n$ and $\sigma_1\le\sigma_2\le\cdots$ those of its block on $\mathcal H$. For all $\beta,\varepsilon,C>0$, with probability tending to one, all $k$ with $s_k\le Cn^{-\beta}$ satisfy
+\[
+ k\le|\mathcal H|\qquad\text{and}\qquad(g-\varepsilon)\,s_k\le\sigma_k\le(g+\varepsilon)\,s_k.
+\]
+\end{theorem}
+
+Singular values equal to zero are included, so the matrices need not be invertible.
+
+\section{Relation to earlier work}
+Coste and Zhu \cite[Theorem 1 and Corollary 2]{cz} proved that the support of the limiting eigenvalue law of $A/\sqrt d$ has outer radius one, and that all eigenvalues but the first have modulus $1+o(1)$ at any fixed rank. These results locate the edge. The present ones describe the eigenvalues around it at the scale $n^{-1/2}$, with an independent proof.
+
+\emph{Eigenvalues.} The limits of the correlation functions at the edge are \cite[Proposition 2.4]{bf} and \cite[Theorem C.1(2)]{bs} for complex Ginibre matrices, and \cite[Theorems 12 and 13]{bs} for real ones of even size, at $\pm1$ and at nonreal points. For real matrices of odd size the correlation functions at finite size are \cite[Theorem 4.2]{fm}. The theorems of Cipolloni, Erd\H os and Schr\"oder \cite[Theorem 1]{ces} and of He \cite[Theorem 1.1]{he} give the same limits for dense matrices and for directed graphs whose mean degree is at least a small power of $n$. Osman \cite[Theorem 1.1]{osmsparse} proved the bulk limit for complex sparse matrices in the same range. Theorem~\ref{fail} is consistent with the result of He. The displacement, in the scale of the limit, has the variance $1/(4d)$, and $c=d/(d-1)$ is the square of the constant factor in the scale. For large $d$ the first tends to zero and the second to one. For undirected graphs in the range named in the introduction, the leading random displacement of the edge comes from the number of edges and is larger than the distances of the eigenvalues there (\cite[Theorem 1.4]{hly} for mean degrees above $n^{2/9}$, \cite[Theorem 1.2]{hk} for the whole range).
+
+\emph{Overlaps.} Chalker and Mehlig \cite{cm} introduced the overlaps and computed their means for complex Ginibre matrices. Bourgade and Dubach \cite{bd} found the law of a diagonal overlap given all eigenvalues (Theorem 2.2) and its limit in the bulk. For two eigenvalues they use a recursion of Chalker and Mehlig for the joint law of the overlaps at finite size (Proposition 2.1), and find second moments in the bulk (Theorem 1.4). The proof of the positivity in Theorem~\ref{gin} uses their Theorem 2.2, and the library contains a proof of it that follows theirs. Fyodorov \cite[Theorem 2.3 and (2.25)]{fyo} found the joint density of an eigenvalue and its diagonal overlap, also at the edge. Osman \cite[Theorem 1.1]{osm} proved that this edge limit holds for dense matrices with independent entries. Walters and Starr \cite[Corollary 4.3]{ws} found the edge limit of the mean diagonal overlap, and Akemann, Tribe, Tsareas and Zaboronski \cite[Corollary 2]{attz} those of the conditional means of diagonal and off-diagonal overlaps, given any number of eigenvalues. Crumpton and W\"urfel \cite[Theorem 2.3]{cw} found the means of diagonal overlaps at the edge for elliptic matrices. At the edge, these results concern one diagonal overlap or conditional means. Theorem~\ref{gin} gives the existence of the joint limit of all overlaps in a window, but no formula for it.
+
+\emph{Giant component.} The structure of the strong components of a sparse digraph was found by Karp \cite{karp} and {\L}uczak \cite{luc}: one component has about $(1-\rho)^2n$ vertices, and with high probability the others are single vertices or cycles. Bloznelis, G\"otze and Jaworski \cite[Theorem 1]{bgj} proved the law of large numbers for its size with several types of vertices, and Pittel and Poole \cite[Theorem 1.1]{pp} a central limit theorem. Theorem~\ref{giant}(ii) is a weaker form of these results, with a Lean proof.
+
+\emph{Formal proofs.} The proof of the theorem of Bourgade and Dubach uses the density of the eigenvalues of complex Ginibre matrices and the change of variables to the Schur form. Both had been proved in Lean before \cite{lhan,lcha,ltau} and are not new here. The edge limit of the mean diagonal overlap was derived in Lean from its formula at finite size \cite{lcw}.
+
+A literature search on 30 December 2026 found no earlier limit law for the eigenvalues of a directed graph of fixed mean degree at this scale, no earlier proof that edge universality fails for them, no earlier statement of the joint limit of all overlaps in a window at the edge, even for complex Ginibre matrices, and no earlier comparison of the small singular values of a sparse digraph with those of its giant component. The small singular values of $A/\sqrt d-z$ themselves have a limit law, which is the subject of a separate note \cite{sv}.
+
+\section{Two conjectures}
+The two statements of this section are conjectures. They are not part of the formal proof.
+
+\paragraph{Slowly growing mean degree.} The displacement has a standard deviation of order $1/\sqrt d$ in units of the eigenvalue spacing. This suggests that nothing else obstructs edge universality.
+
+\begin{conjecture}\label{slow}
+Let $d_n\to\infty$, however slowly, with $d_n\le n/2$. Then edge universality holds at every nonreal point of the unit circle for the eigenvalues of $A/\sqrt{d_n(1-d_n/n)}$.
+\end{conjecture}
+
+For $d_n\ge n^\tau$ this is the theorem of He \cite[Theorem 1.1]{he}, and for fixed $d>1$ edge universality fails by Theorem~\ref{fail}. For integers $d_n$ that tend to infinity slowly enough, with no explicit rate, the conjecture follows from Theorem~\ref{main} by a diagonal argument, which is not part of the formal proof. For undirected graphs, Bourgade, Cipolloni, Henheik, Huang and Knowles proved universality in the bulk for mean degrees that tend to infinity arbitrarily slowly, at a random energy \cite[Theorem 1.1]{bchhk}. At fixed energies it can fail for very sparse graphs, because small trees, isolated or attached in pairs to the giant component, produce deterministic eigenvalues \cite[Remark 1.3]{bchhk}. At the edge of a directed graph this obstruction is absent: a directed tree has only the eigenvalue zero, and a directed cycle only eigenvalues of modulus one, which is $1/\sqrt{d_n}<1$ after rescaling.
+
+\paragraph{Random regular digraphs.} If every vertex has $d$ outgoing and $d$ incoming edges, the Perron eigenvalue is exactly $d$, so the displacement in Theorem~\ref{main} disappears. As before, $c=d/(d-1)$.
+
+\begin{conjecture}\label{regular}
+Fix $d\ge2$, and let $A$ be the adjacency matrix of a uniform random simple $d$-regular digraph on $n$ vertices.
+
+\emph{(i)} At every nonreal point of the unit circle, the eigenvalues of $A/\sqrt d$ have the edge limit of Ginibre matrices at the scale $\sqrt{cn}$, without a random displacement.
+
+\emph{(ii)} Let $\lambda_2$ be the second largest eigenvalue in modulus and $\gamma_n=\log(cn)-2\log\log(cn)-\log2\pi$. Then
+\[
+ \sqrt{4cn\gamma_n}\,\Bigl(\frac{|\lambda_2|}{\sqrt d}-1-\sqrt{\frac{\gamma_n}{4cn}}\Bigr)
+\]
+converges in law to the distribution with distribution function $\exp(-e^{-t}/2)$.
+
+In particular $|\lambda_2|>\sqrt d$ with probability tending to one: almost no random regular digraph is Ramanujan, in the sense that $|\lambda_2|\le\sqrt d$.
+\end{conjecture}
+
+The scale in (i) is $\sqrt{cn}$ and not $\sqrt{n/c}$ as in Theorem~\ref{main}, because the limiting law of the eigenvalues of $A/\sqrt d$ for a random regular digraph has density $c/\pi$ at the edge \cite[Theorem 1.2]{hh}. The limit in (ii) is that of real Ginibre matrices of size $cn$ \cite[Theorem 1.1]{rs}. By contrast, about 69\% of undirected random regular graphs of fixed degree at least three are Ramanujan \cite[Theorem 1.2 and Corollary 1.3]{hmy}.
+
+\section{Outline of the proof}
+Names in typewriter font are those of the Lean library, without the common prefix \lean{SparseEdge}.
+
+\paragraph{From eigenvalues to counts.} The limits of the eigenvalues follow from the limits of smoothed counts of small singular values. For a shift $w$ let $K(w)$ be $A/\sqrt d-z-w/\sqrt n$ in units of $n^{-3/4}$, the scale of its small singular values. The smoothed counts are $R_\kappa(w)=\sum_j\kappa^2/(s_j(K(w))^2+\kappa^2)$, at finitely many $w$ and widths $\kappa$. Girko's formula expresses the sum of a test function over the eigenvalues through the counts at all $w$ and $\kappa$. Very small singular values contribute little, since the limit law of the singular values at real $w$ \cite{sv} controls their average over complex $w$ (\lean{Eigen/SoftCompact.lean}). So if two families of matrices have the same limits of all finite sets of counts, they have the same limits of eigenvalues (\lean{Eigen.zeros_same_functional}).
+
+\paragraph{From counts to overlaps.} The same counts also determine the limits of the overlaps, if the limiting eigenvalues are simple. Let $x_1,\dots,x_k$ be the eigenvalues of the family in a disk and $U(w)=\prod_i(w-x_i)\,K(w)^{-1}$, which is holomorphic in the disk. The norms of these matrices are bounded with high probability, by the average of a regularized logarithm of $K(w)$ over a larger disk. The kernel $\operatorname{Tr}U(w)U(w')^*$ is holomorphic in $w$ and $\bar w'$, so it is determined by its values at $w=w'$ (\lean{Eigen.AnalyticKernel.ext}).
+
+These values come from the counts. For $w\ne x_i$ the number $\operatorname{Tr}K(w)^{-1}K(w)^{-*}$ is the limit of $\kappa^{-2}R_\kappa(w)$ as $\kappa\to0$. At $w=x_i$, $w'=x_j$ the value of the kernel is the overlap $O_{x_ix_j}$ times known factors, if the $x_i$ are distinct in the limit. Two families with the same limits of counts and simple limiting eigenvalues therefore have the same limits of overlaps (\lean{Limit.MatchedList.common_subseq}). For Ginibre matrices the simplicity follows from the determinantal formula for pairs of eigenvalues (\lean{Bulk.edgeLaw_simple}).
+
+\paragraph{Gaussian matrices in place of edges.} A small random part of the graph can be replaced by Gaussian matrices without a change of the limits. Let $T=n^{1/16}$. A random fraction of about $T/\sqrt n$ of the edges is removed from $A$, with the same mean as before. Given the retained graph, the removed edges can be replaced by Gaussian matrices $\sqrt T\,\mathcal N_r$ (\lean{Nearby/Noise.lean}). There is one matrix $\mathcal N_r$ for all shifts near the same $z_r$. The matrices for different $r$ are independent. They are real for $v_r=\pm1$ and circular complex otherwise.
+
+\paragraph{One random number.} In the limit the counts of the graph differ from those of a Ginibre matrix only by a common random displacement. Let the $J_q$ be the inverses of the retained matrix at the different shifts near $z_r$. Up to small errors, the joint law of the counts at these shifts depends on the retained graph only through the numbers
+\[
+ T^2\operatorname{Tr}J_qJ_{q'}^*\qquad\text{and}\qquad T^4\operatorname{Tr}J_{q_1}J_{q_2}^*J_{q_3}J_{q_4}^*
+\]
+(\lean{Pencil/Data.lean}). The second numbers all tend to $c$. The first ones depend, up to $o(1)$, only on the shifts and on one random number, the same for all $r$. It is the centered trace $T^2\operatorname{Tr}JJ^*-T$ of the retained matrix at a point of the circle (\lean{Nearby.nearby_data}). They are those of a Ginibre matrix at shifts moved by a multiple of this number.
+
+\paragraph{The displacement and the Perron eigenvalue.} In the limit the centered trace becomes the fluctuation $P$ of the Perron eigenvalue. The centered trace and $P_n$ are close to the same function of their matrices, a sum over walks. For the graph this is
+\[
+ S_k=\frac1{\sqrt n}\sum_{j=1}^kd^{-j}\,\mathbf 1^{\top}\Bigl(A-\frac dn\mathbf 1\mathbf 1^{\top}\Bigr)^{j}\mathbf 1
+\]
+with large $k$, and $P_n$ is close to it (\lean{Perron.perron_near_walks}). The centered trace is close to the sum of the same form for the retained matrix (\lean{Own.common_near_walks}). The replacement of the removed edges changes the joint law of $S_k$, $H_n$ and the counts only by small errors, where $S_k$ and $H_n$ are now those of the retained matrix. This gives the limits jointly with $P_n$ and $H_n$. It also gives the independence at different $r$ given $P$ (\lean{Own.joint_universality}).
+
+\paragraph{Limits for Ginibre matrices and for the graph.} The same comparison gives the existence of the limits for Ginibre matrices. A Ginibre matrix is compared with one of another size, and so the limits exist, also with overlaps (\lean{Limit.edge_process}, \lean{Bulk/EdgeCanonicalCompare.lean}). For the graph the result is \lean{Bulk.JointEdge.spatial}. It concerns sums over all pairs of eigenvalues, of functions of the two points and their overlap that vanish unless both points lie in a fixed disk.
+
+\paragraph{Positive overlaps.} In the limit no diagonal overlap is zero (\lean{Bulk.EdgePositive.positive}). Diagonal overlaps are at least one, but this bound tends to zero after the division by $\sqrt m$. By the theorem of Bourgade and Dubach, the diagonal overlap of $x_i$, given all eigenvalues $x$ of $G_m/\sqrt m$, has the law of
+\[
+ \prod_{j\ne i}\Bigl(1+\frac{|g_j|^2}{m\,|x_i-x_j|^2}\Bigr)
+\]
+with independent standard circular Gaussian $g_j$. The proof in \lean{Bulk/BourgadeDubach.lean} is theirs, in a slightly different order. It uses the Schur form of the matrix, in which each eigenvalue gives one factor. The product is rarely much smaller than $\sqrt m$. This follows from a linear statistic of the eigenvalues, whose mean and variance are bounded with the determinantal formulas.
+
+\paragraph{From sums to windows.} The limits of the sums over pairs of points in fixed disks give the limits of the ordered windows in Theorem~\ref{gin} (\lean{SparseEdgeSolution/Eigenvalues}). The limiting lists on different disks fit together into one infinite list. Its points have distinct distances from any given center, since the probability that two points lie in the same thin annulus is small, by the determinantal formula for pairs. The list is infinite, because the smoothed number of points in a large disk has a large mean and a variance that is at most this mean. When all distances differ, the ordered list is a continuous function of the sums over pairs, whatever rule is used for ties at finite size. So the windows converge.
+
+\paragraph{Change of the center.} The limits at the different centers in Theorems~\ref{main} and~\ref{own} differ by a translation. The center $\sqrt{\lambda/d}\,z_{r,n}/|z_{r,n}|$, as in Theorem~\ref{own}, compensates the displacement by $P_n$. The center $z_{r,n}$ of Theorem~\ref{main} differs from it, in the coordinate of the window, by $\sqrt{n/c}\,(\sqrt{\lambda/d}-|z_{r,n}|)$ up to a factor that tends to one. This tends to $(P-\Delta_r)/(2\sqrt c)$ jointly with everything else. The law $\EE_p$ is that of the window with law $\EE_0$ after a translation by $p/2$ and a new ordering. This proves the two theorems. In Theorem~\ref{all} no order is needed, and real directions are allowed (\lean{Limit.moving_centers_limit}).
+
+\paragraph{Failure of edge universality.} The limit at a nonreal point of the unit circle differs from every Ginibre edge law, because its mean density has a different width. For $\EE_0$ the mean density is $\frac1{2\pi}\operatorname{erfc}(\sqrt2\operatorname{Re}\xi)$, by the determinantal formulas and the uniform bounds for the variance (\lean{Further.circular_intensity}). The function $\frac12\operatorname{erfc}(\sqrt2\,x)$ is the probability that a centered Gaussian variable of variance $1/4$ exceeds $x$. The points of $\EE_p$ are those of $\EE_0$ translated by $p/2$. For the graph the translation is $P/(2\sqrt c)$, an independent Gaussian variable of variance $1/(4d)$. The variances add up to $\frac14(1+\frac1d)$, which gives the second density in Theorem~\ref{fail} (\lean{Further.circular_mean_profile}).
+
+If the points of the graph, multiplied by $a$, had the limit law of the points of $\EE_p$, the two densities would agree. For $\operatorname{Re}\xi\to-\infty$ they tend to $1/(\pi a^2)$ and to $1/\pi$, so $a$ would be one. But then the two densities are multiples of the tails of Gaussian variables with different variances, so they differ for every $p$. These last steps, and the passage from the point process to the ordered list, are in \lean{SparseEdgeSolution/Eigenvalues/Universality.lean}.
+
+\paragraph{The spectrum of the giant component.} The eigenvalues of modulus greater than one come from the strong components with more edges than vertices. A vertex is \emph{branching} if it has at least two outgoing edges inside its component, where a loop counts. A strong component has more edges than vertices if and only if it contains a branching vertex. The other components are cycles and single vertices without a loop, and their eigenvalues have modulus at most one. The matrix $A$ is block triangular with respect to its components. This gives Theorem~\ref{giant}(i), and with it Theorem~\ref{giant}(iii) (\lean{Giant.giant_spectrum}, \lean{Giant.giant_windows}).
+
+\paragraph{Uniqueness of the giant component.} With high probability exactly one strong component contains branching vertices. There is at least one: without branching vertices the spectral radius of $A$ would be at most one, but it is close to $d$. Let $O$ be the set of the vertices that do not reach a given branching vertex. A first moment bound gives $|O|/n\to\rho$. The edges into $O$ can be sampled again without a change of the event that $O$ is this set (\lean{Giant/Fresh.lean}). Therefore the graph inside $O$ is subcritical and has no branching vertex. The same holds for the reversed graph. So there is only one component with branching vertices, and all others are small (\lean{Giant.components}).
+
+\paragraph{Size of the giant component.} The giant component contains a positive fraction of the vertices (\lean{Giant.giant_size}). About $\rho n$ vertices are not reached from $\mathcal H$. All others lie in $\mathcal H$ or in $O$. The edges from $\mathcal H$ into $O$ can also be sampled again. So at most $b|\mathcal H|$ vertices of $O$ are reached from $\mathcal H$, where $b$ depends on $\varepsilon$. This gives $|\mathcal H|\ge\delta n$.
+
+\paragraph{Small singular values and norms.} The comparison of small singular values reduces to a comparison of the norms of approximate null vectors. Let $M=A/\sqrt d-z_n$ and let $K$ be the complement of $O$. No edge leads from $O$ to $K$, so $M[O,K]=0$. For a vector $y$ on $K$ let $y_O=-(M[K,O]\,M[O,O]^{-1})^*y$. Then $M^*(y+y_O)$ is $M[K,K]^*y$. So the small singular values of $M$ and of $M[K,K]$ differ only by the change of the norm in the passage from $y$ to $y+y_O$.
+
+\paragraph{The constant factor.} This change of the norm is the same for all approximate null vectors, to leading order:
+\[
+ \|y+y_O\|^2=(g+o(1))\,\|y\|^2
+\]
+for all $y$ with small $\|M[K,K]^*y\|/\|y\|$ at once (\lean{Giant.even_likely}). The factor $g$ comes from two properties. The entries of $M[K,O]$ can be sampled again. The matrix $M[O,O]^{-1}$ is a sum over walks in a subcritical graph, with $\|M[O,O]^{-1}\|_{\mathrm F}^2\approx n\rho/(1-\rho)$.
+
+Two facts make the estimate uniform in $y$. The first is a concentration estimate for the matrix $M[K,O]M[O,O]^{-1}$ times its adjoint, without the mean of the entries and after a smooth projection to small singular values. This matrix is close to its mean in operator norm (\lean{Giant/Concentration.lean}). The second concerns the mean of the entries, which acts on the constant vector. The approximate null vectors are almost orthogonal to this vector (\lean{Giant/Constant.lean}).
+
+\paragraph{From $K$ to the giant component.} The small singular values of $M[K,K]$ are $\sqrt g+o(1)$ times those of $M$. The vertices of $K$ that are not reached from $\mathcal H$ can also be left out, by the same step for the reversed graph. This gives another factor $\sqrt g$ and proves Theorem~\ref{sing} (\lean{Giant.giant_ordered_sharp}).
+
+\section{The Lean statements}
+\sloppy The statements are in \lean{SparseEdgeChallenge/Eigenvalues.lean}. Theorem~\ref{gin} is \lean{edge_law_exists} and \lean{edge_law_proper}, Theorem~\ref{main} is \lean{eigenvalues_deterministic_shift}, Theorem~\ref{fail} is \lean{edge_universality_fails} and \lean{edge_mean_density}, and Theorem~\ref{own} is \lean{eigenvalues_perron_radius}. Theorem~\ref{all} is \lean{edge_process_exists} and \lean{eigenvalues_all_directions}, and the second of these also contains Theorem~\ref{giant}(iii). Theorem~\ref{giant}(i) and~(ii) are \lean{giant_component}, and Theorem~\ref{sing} is \lean{giant_singular_values}. The file imports only Mathlib and contains every definition that is needed. Its indices start at zero. The projector is written with the adjugate matrix, and it is zero at a multiple eigenvalue. For $1\le n<d$ the edge probability is set to one.
+
+\begin{thebibliography}{99}
+\footnotesize\setlength{\itemsep}{0pt}\raggedright
+\bibitem{attz} G. Akemann, R. Tribe, A. Tsareas and O. Zaboronski. \emph{On the determinantal structure of conditional overlaps for the complex Ginibre ensemble}. \arxiv{1903.09016}.
+\bibitem{bgj} M. Bloznelis, F. G\"otze and J. Jaworski. \emph{Birth of a strongly connected giant in an inhomogeneous random digraph}. \arxiv{0911.3013}.
+\bibitem{bs} A. Borodin and C. D. Sinclair. \emph{The Ginibre ensemble of real random matrices and its scaling limits}. \arxiv{0805.2986}.
+\bibitem{bchhk} P. Bourgade, G. Cipolloni, J. Henheik, J. Huang and A. Knowles. \emph{Bulk universality for Erd\H os--R\'enyi graphs with diverging mean degree}. \href{https://arxiv.org/abs/2612.28928v1}{arXiv:2612.28928v1}.
+\bibitem{bd} P. Bourgade and G. Dubach. \emph{The distribution of overlaps between eigenvectors of Ginibre matrices}. \arxiv{1801.01219}.
+\bibitem{bf} S.-S. Byun and P. J. Forrester. \emph{Progress on the study of the Ginibre ensembles I: GinUE}. \arxiv{2211.16223}.
+\bibitem{cm} J. T. Chalker and B. Mehlig. \emph{Eigenvector statistics in non-Hermitian random matrix ensembles}. \arxiv{cond-mat/9809090}.
+\bibitem{ces} G. Cipolloni, L. Erd\H os and D. Schr\"oder. \emph{Edge universality for non-Hermitian random matrices}. \arxiv{1908.00969}.
+\bibitem{cz} S. Coste and Y. Zhu. \emph{The spectral edge of sparse directed Erd\H os--R\'enyi graphs}. \arxiv{2609.18369}. Lean proof: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000135}{PALOMAR-2026-12-18-000135}.
+\bibitem{cw} M. J. Crumpton and T. R. W\"urfel. \emph{Spectral density of complex eigenvalues and associated mean eigenvector self-overlaps at the edge of elliptic Ginibre ensembles}. \arxiv{2405.02103}.
+\bibitem{fm} P. J. Forrester and A. Mays. \emph{A method to calculate correlation functions for $\beta=1$ random matrices of odd size}. \arxiv{0809.5116}.
+\bibitem{fyo} Y. V. Fyodorov. \emph{On statistics of bi-orthogonal eigenvectors in real and complex Ginibre ensembles: combining partial Schur decomposition with supersymmetry}. \arxiv{1710.04699}.
+\bibitem{sv} J. Gatineau. \emph{Small singular values and the Perron eigenvalue at the spectral edge of sparse random digraphs}. December 2026. \lean{note/singular-values.pdf} in the same repository.
+\bibitem{han} H. Han. \emph{Spectral radii of sparse non-Hermitian random matrices}. \arxiv{2412.01086}.
+\bibitem{he} Y. He. \emph{Edge universality of sparse Erd\H os--R\'enyi digraphs}. \arxiv{2304.04723}.
+\bibitem{hh} Y. He and J. Huang. \emph{The oriented Kesten--McKay law for random regular digraphs}. \href{https://arxiv.org/abs/2609.05297v2}{arXiv:2609.05297v2}.
+\bibitem{hk} Y. He and A. Knowles. \emph{Fluctuations of extreme eigenvalues of sparse Erd\H os--R\'enyi graphs}. \arxiv{2005.02254}.
+\bibitem{hly} J. Huang, B. Landon and H.-T. Yau. \emph{Transition from Tracy--Widom to Gaussian fluctuations of extremal eigenvalues of sparse Erd\H os--R\'enyi graphs}. \arxiv{1712.03936}.
+\bibitem{hmy} J. Huang, T. McKenzie and H.-T. Yau. \emph{Ramanujan property and edge universality of random regular graphs}. \href{https://arxiv.org/abs/2412.20263v2}{arXiv:2412.20263v2}.
+\bibitem{karp} R. M. Karp. \emph{The transitive closure of a random digraph}. Random Structures Algorithms 1 (1990), 73--93. \href{https://doi.org/10.1002/rsa.3240010106}{doi:10.1002/rsa.3240010106}.
+\bibitem{luc} T. {\L}uczak. \emph{The phase transition in the evolution of random digraphs}. J. Graph Theory 14 (1990), 217--223. \href{https://doi.org/10.1002/jgt.3190140210}{doi:10.1002/jgt.3190140210}.
+\bibitem{mnr} F. L. Metz, I. Neri and T. Rogers. \emph{Spectral theory of sparse non-Hermitian random matrices}. \arxiv{1811.10416}.
+
+\bibitem{osm} M. Osman. \emph{Universality for diagonal eigenvector overlaps of non-Hermitian random matrices}. \arxiv{2409.16144}.
+\bibitem{osmsparse} M. Osman. \emph{Bulk universality for sparse complex non-Hermitian random matrices}. \arxiv{2508.03631}.
+\bibitem{pp} B. Pittel and D. Poole. \emph{Asymptotic distribution of the numbers of vertices and arcs of the giant strong component in sparse random digraphs}. \arxiv{1405.4022}.
+\bibitem{rs} B. Rider and C. D. Sinclair. \emph{Extremal laws for the real Ginibre ensemble}. \href{https://arxiv.org/abs/1209.6085v2}{arXiv:1209.6085v2}.
+\bibitem{sosh} A. Soshnikov. \emph{Determinantal random point fields}. \arxiv{math/0002099}.
+\bibitem{ws} M. Walters and S. Starr. \emph{A note on mixed matrix moments for the complex Ginibre ensemble}. \arxiv{1409.4494}.
+\bibitem{lhan} \emph{Ginibre correlation identities}. Lean library, September 2026. \href{https://github.com/hanyi162013-Yihan/ginibre-correlation-identities-lean}{hanyi162013-Yihan, GitHub}.
+\bibitem{lcha} \emph{ginibre-poincare}. Lean library, October 2026. \href{https://palomar-registry.org/entry?id=PALOMAR-2026-10-09-000001}{PALOMAR-2026-10-09-000001}.
+\bibitem{ltau} \emph{TauCeti}. Lean library, pull requests 46048, 64272 and 65402, November and December 2026. \href{https://github.com/TauCetiProject/TauCeti}{GitHub}.
+\bibitem{lcw} \emph{Formal Papers}, entry for \arxiv{2405.02103}. Lean proof, December 2026. \href{https://github.com/google-deepmind/formal-papers-2024}{google-deepmind/formal-papers-2024}.
+\end{thebibliography}
+\end{document}

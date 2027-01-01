@@ -8,7 +8,7 @@ public import SparseEdge.Process.Endpoint
 /-! # Shifts in the microscopic window
 
 The rate and the process limit use the same symmetry and radial offsets.
-The final statements are in `Rate/C09`. -/
+The final statements are in `Rate/Microscopic`. -/
 open Filter Topology
 open scoped NNReal ComplexConjugate
 noncomputable section

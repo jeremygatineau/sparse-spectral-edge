@@ -79,7 +79,7 @@ theorem Coarse.trace_abs (q : Coarse d n η) (hz : ‖z‖^2 ≤ 2)
   grw [var, near, show 16*η^22/(8*η^11) = 2*η^11 by field_simp; norm_num]
   linarith
 
-/-- The regularizer of C07. -/
+/-- The regularizer `n^(-1/24)` of the coarse local law. -/
 def coarseWidth (n : ℕ) := polyWidth (1/24) n
 
 /-- Powers of `n` are smaller than powers of `log n`. -/

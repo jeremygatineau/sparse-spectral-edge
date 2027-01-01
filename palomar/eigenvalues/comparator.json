@@ -1,0 +1,19 @@
+{
+  "challenge_module": "SparseEdgeChallenge.Eigenvalues",
+  "solution_module": "SparseEdgeSolution.Eigenvalues",
+  "theorem_names": [
+    "SparseEdge.EigenvalueLimits.edge_law_exists",
+    "SparseEdge.EigenvalueLimits.edge_law_proper",
+    "SparseEdge.EigenvalueLimits.eigenvalues_deterministic_shift",
+    "SparseEdge.EigenvalueLimits.edge_mean_density",
+    "SparseEdge.EigenvalueLimits.edge_universality_fails",
+    "SparseEdge.EigenvalueLimits.eigenvalues_perron_radius",
+    "SparseEdge.EigenvalueLimits.edge_process_exists",
+    "SparseEdge.EigenvalueLimits.eigenvalues_all_directions",
+    "SparseEdge.EigenvalueLimits.giant_component",
+    "SparseEdge.EigenvalueLimits.giant_singular_values"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

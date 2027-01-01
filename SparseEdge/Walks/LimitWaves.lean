@@ -1,7 +1,7 @@
 module
 
 public import SparseEdge.Entrance.Sparse
-public import SparseEdge.Rate.C09
+public import SparseEdge.Rate.Microscopic
 public import SparseEdge.Walks.Interface
 public import SparseEdge.Walks.LimitPair
 public import SparseEdge.Walks.Moment

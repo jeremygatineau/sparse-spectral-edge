@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Order.Star.Real
 
 /-! # The coarse widths
 
-At widths `a` with `a^24 ≥ 1/n` the estimates of C07 already give the cubic equation. At a unit shift the radial
+At widths `a` with `a^24 ≥ 1/n` the estimates of the coarse local law already give the cubic equation. At a unit shift the radial
 derivative `j` of the logarithmic potential (`expectedSlope`) drops out of `Response`, and what remains is
 `b² = (1-1/d) a/b` with an error of order `b²`, where `b = sizeMean` is small. This bounds the discrepancy of the mean
 (`coarse_discrepancy`). The variance bound for the trace then shows that all these widths are balanced

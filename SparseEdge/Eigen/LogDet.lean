@@ -118,7 +118,7 @@ lemma smoothLog_deriv (hκ : 0 < κ) {Q : ℝ → Matrix N N ℂ} {c : ℂ} {t :
     HasDerivAt (fun t => smoothLog κ (Q t)) (-(conj c*(K κ (Q t)*Q t).trace).re) t := by
   have d : HasDerivAt (fun t => (gram κ (Q t)).det)
       ((gram κ (Q t)).det*(K κ (Q t)*(-(conj c • Q t+c • (Q t)ᴴ))).trace) t :=
-    LocalC07.hasDerivAt_det (entry_deriv (gram_deriv h)) (gram_unit hκ (Q t))
+    RegularizedPotential.hasDerivAt_det (entry_deriv (gram_deriv h)) (gram_unit hκ (Q t))
   obtain ⟨e, p⟩ := det_pos hκ (Q t)
   have c1 : (K κ (Q t)*(Q t)ᴴ).trace = conj (K κ (Q t)*Q t).trace := by
     rw [starRingEnd_apply, ← trace_conjTranspose, conjTranspose_mul, K_star, trace_mul_comm]

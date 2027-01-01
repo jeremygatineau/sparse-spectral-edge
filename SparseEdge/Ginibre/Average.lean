@@ -178,7 +178,7 @@ theorem log_deriv (Q X : Matrix n n ℂ) :
     simp
   have entry (i j : n) : HasDerivAt (fun s : ℝ => gram 1 (Q+s • X) i j) ((Xᴴ*Q+Qᴴ*X) i j) 0 :=
     (entryLinearMap ℝ ℂ i j).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt (0:ℝ) g
-  have d := LocalC07.hasDerivAt_det entry (gram_unit one_pos (Q+(0:ℝ) • X))
+  have d := RegularizedPotential.hasDerivAt_det entry (gram_unit one_pos (Q+(0:ℝ) • X))
   have q : Q+(0:ℝ) • X = Q := by simp
   obtain ⟨e, p⟩ := det_pos one_pos Q
   have re := Complex.reCLM.hasFDerivAt.comp_hasDerivAt (0:ℝ) d

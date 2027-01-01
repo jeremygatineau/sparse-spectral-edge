@@ -16,7 +16,7 @@ direction of `log ‖z‖²` the derivative is the paired trace of the coarse lo
 noncomputable section
 open Matrix Finset Real SparseEdge.SingularValues SparseEdge.Resolvent
 open scoped NNReal ComplexConjugate
-namespace SparseEdge.LocalC07
+namespace SparseEdge.RegularizedPotential
 variable {n : ℕ} {η : ℝ}
 
 /-- `(2/n) log |det (A/√d - z)|` with regularizer `η`. -/
@@ -98,4 +98,4 @@ theorem pot_deriv {d : ℝ≥0} (he : 0 < η) (ω : Sample n) {ζ : ℝ → ℂ}
   simp
   ring
 
-end SparseEdge.LocalC07
+end SparseEdge.RegularizedPotential

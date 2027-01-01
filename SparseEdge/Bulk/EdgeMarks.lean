@@ -40,7 +40,7 @@ theorem positive (D : Disks) :
 radius if its flag is true and at the unit circle otherwise. The normalized
 overlaps are unchanged by that choice. The limit uses the product of the
 Gaussian pair law and independent circular Ginibre list laws. -/
-theorem C32 [Nonempty Γ] [DecidableEq Γ] {d : ℝ≥0} (hd : 1 < (d:ℝ))
+theorem marked_edge_limit [Nonempty Γ] [DecidableEq Γ] {d : ℝ≥0} (hd : 1 < (d:ℝ))
     {v : Γ → ℂ} (hv : ∀ r, ‖v r‖ = 1)
     (distinct : ∀ r s, r ≠ s → v r ≠ v s ∧ v r ≠ conj (v s))
     (nonreal : ∀ r, (v r).im ≠ 0)

@@ -699,7 +699,7 @@ theorem edge_universality_fails (hd : 1 < d) {z : ℂ} (hz : ‖z‖ = 1) {a : �
   rw [h.eq] at lim
   have hd' : (1 : ℝ) < d := by exact_mod_cast hd
   let v : Unit → ℂ := fun _ => z
-  have t := (MicroLaw.Closing.C09_ginibre hd' v (fun _ => hz) fun r l h => (h (Subsingleton.elim r l)).elim).1
+  have t := (MicroLaw.Closing.random_edge_limit hd' v (fun _ => hz) fun r l h => (h (Subsingleton.elim r l)).elim).1
   let ν : Measure (Unit → MicroLaw.Process.Cloud) := MicroLaw.Closing.randomEdge d v
   let χ : (Unit → MicroLaw.Process.Cloud) → ℕ → ℝ≥0∞ := fun y => dilate a (toConfiguration (y ())).1
   have cχ : Continuous χ :=

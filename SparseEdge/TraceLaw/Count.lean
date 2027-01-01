@@ -8,11 +8,11 @@ public import SparseEdge.TraceLaw
 /-! # The cubic equation at every width
 
 The trace law describes the trace of the centered matrix by the positive root `r` of `c r³ + ω r = η`, `c = d/(d-1)`.
-C08 and C09 count singular values of the uncentered matrix. Centering changes the regularized count by at most one, so
+The theorems on small singular values count those of the uncentered matrix. Centering changes the regularized count by at most one, so
 the count divided by `n η r` is close to 1 as well (`count_near`).
 
 If the drift `ω` is small against `η^(2/3)`, then `r` has the order `η^(1/3)` and solves `c r³ = η` up to a small
-discrepancy. This gives the cubic equation of C08 at every width (`balanced`). -/
+discrepancy. This gives the cubic equation of `Coarse/Widths` at every width (`balanced`). -/
 noncomputable section
 open MeasureTheory Finset Filter Topology Real
 open scoped NNReal

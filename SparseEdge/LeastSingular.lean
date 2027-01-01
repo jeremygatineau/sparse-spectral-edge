@@ -1,6 +1,6 @@
 module
 
-public import SparseEdge.Rate.C09
+public import SparseEdge.Rate.Microscopic
 
 @[expose] public section
 
@@ -8,11 +8,11 @@ public import SparseEdge.Rate.C09
 /-! # The first singular values have size n^(-3/4)
 
 Fix a unit shift z. The least singular value of the Bernoulli matrix is of order n^(-3/4), with
-both tails controlled (`C09`). Hence it has exponent 3/4 (`C09_exponent`) and is nonzero with
-probability tending to one (`C09_zero`). The number of singular values below t n^(-3/4) is tight
-(`C09_local`).
+both tails controlled (`least_singular_order`). Hence it has exponent 3/4 (`least_singular_exponent`) and is nonzero with
+probability tending to one (`nonsingular_whp`). The number of singular values below t n^(-3/4) is tight
+(`count_tight`).
 
-All four statements are corollaries of the process limit `MicroLaw.Closing.C09_fixed` at the
+All four statements are corollaries of the process limit `MicroLaw.Closing.microscopic_process_fixed` at the
 single shift z. After rescaling by n^(3/4) the least singular value converges in law to the first
 point of the limiting configuration, which is almost surely positive, and the regularized count
 converges in law to a finite total mass. Convergence in law keeps a functional away from zero if
@@ -135,7 +135,7 @@ include hd hz
 /-- The regularized count at width n^(-3/4) is tight. -/
 theorem trace_tight {ε : ℝ} (hε : 0 < ε) : ∃ K, 0 < K ∧ ∀ᶠ n in atTop,
     P.real {ω | K < ∑ j, edgeWidth n^2/(M.singular z n ω j^2 + edgeWidth n^2)} ≤ ε := by
-  have lim := (C09_fixed hd (fun _ : Unit => z) (fun _ => hz) fun _ _ ne => (ne rfl).elim).1
+  have lim := (microscopic_process_fixed hd (fun _ : Unit => z) (fun _ => hz) fun _ _ ne => (ne rfl).elim).1
   obtain ⟨K, hK, h⟩ := near_infinity M lim (f := fun y => (y.1 ()).mass)
     (Cloud.continuous_mass.comp ((continuous_apply ()).comp continuous_fst)) hε
   refine ⟨K, hK, ?_⟩
@@ -151,8 +151,8 @@ theorem trace_tight {ε : ℝ} (hε : 0 < ε) : ∃ K, 0 < K ∧ ∀ᶠ n in atT
 
 /-- **The least singular value has size n^(-3/4).** Strict inequalities describe both tails
 without taking a reciprocal at zero. -/
-theorem C09 : UpperTight M z ∧ LowerTight M z := by
-  have lim := (C09_fixed hd (fun _ : Unit => z) (fun _ => hz) fun _ _ ne => (ne rfl).elim).2
+theorem least_singular_order : UpperTight M z ∧ LowerTight M z := by
+  have lim := (microscopic_process_fixed hd (fun _ : Unit => z) (fun _ => hz) fun _ _ ne => (ne rfl).elim).2
   have cont : Continuous fun x : (Unit → ℝ) × ℝ => x.1 () :=
     (continuous_apply ()).comp continuous_fst
   constructor <;> intro ε hε
@@ -188,12 +188,12 @@ private lemma vanishes {A : ℕ → Set Ω} (h : ∀ ε, 0 < ε → ∀ᶠ n in 
 
 /-- The least singular value has exponent 3/4: both power bounds fail with probability tending to
 zero. The first event includes an exact zero. -/
-theorem C09_exponent {δ : ℝ} (hp : 0 < δ) :
+theorem least_singular_exponent {δ : ℝ} (hp : 0 < δ) :
     Tendsto (fun n => P.real {ω | (∃ j, M.singular z n ω j < polyWidth (3/4+δ) n) ∨
       ∀ j, polyWidth (3/4-δ) n < M.singular z n ω j}) atTop (𝓝 0) := by
   refine vanishes fun ε hε => ?_
-  obtain ⟨K, -, upper⟩ := (C09 M z hd hz).1 (ε/2) (half_pos hε)
-  obtain ⟨c, hc, lower⟩ := (C09 M z hd hz).2 (ε/2) (half_pos hε)
+  obtain ⟨K, -, upper⟩ := (least_singular_order M z hd hz).1 (ε/2) (half_pos hε)
+  obtain ⟨c, hc, lower⟩ := (least_singular_order M z hd hz).2 (ε/2) (half_pos hε)
   filter_upwards [upper, lower, poly_gap (sub_lt_self (3/4) hp) K,
     poly_gap (lt_add_of_pos_right (3/4) hp) c⁻¹] with n hu hl above below
   refine (measureReal_mono ?_).trans ((measureReal_union_le _ _).trans
@@ -203,15 +203,15 @@ theorem C09_exponent {δ : ℝ} (hp : 0 < δ) :
   · exact .inr fun j => above.trans_lt (h j)
 
 /-- The matrix is nonsingular with probability tending to one. -/
-theorem C09_zero : Tendsto (fun n => P.real {ω | ∃ j, M.singular z n ω j = 0}) atTop (𝓝 0) := by
+theorem nonsingular_whp : Tendsto (fun n => P.real {ω | ∃ j, M.singular z n ω j = 0}) atTop (𝓝 0) := by
   refine vanishes fun ε hε => ?_
-  obtain ⟨c, hc, lower⟩ := (C09 M z hd hz).2 ε hε
+  obtain ⟨c, hc, lower⟩ := (least_singular_order M z hd hz).2 ε hε
   filter_upwards [lower, ppos (3/4)] with n hl w
   refine (measureReal_mono ?_).trans hl
   exact fun ω => Exists.imp fun j hj => hj.trans_lt (mul_pos hc w)
 
 /-- The number of singular values below t n^(-3/4) is tight. -/
-theorem C09_local (t : ℝ) :
+theorem count_tight (t : ℝ) :
     ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, 0 < K ∧ ∀ᶠ n in atTop,
       P.real {ω | K < ∑ j, if M.singular z n ω j ≤ t*edgeWidth n then (1 : ℝ) else 0} ≤ ε := by
   intro ε hε

@@ -37,7 +37,7 @@ lemma log_entry (t : ℝ) :
   set Q := bump P i j t with eQ
   have g : HasDerivAt (fun t : ℝ => gram κ (bump P i j t)) (Eᴴ*Q+Qᴴ*E) t := (hS.mul hQ).add_const _
   have d : HasDerivAt (fun t : ℝ => (gram κ (bump P i j t)).det) ((gram κ Q).det*(K κ Q*(Eᴴ*Q+Qᴴ*E)).trace) t :=
-    LocalC07.hasDerivAt_det (entry_deriv g) (gram_unit hk Q)
+    RegularizedPotential.hasDerivAt_det (entry_deriv g) (gram_unit hk Q)
   have c : cell κ Q i j = (K κ Q*Qᴴ) j i := by
     have p := K_push hk Qᴴ
     rw [conjTranspose_conjTranspose] at p

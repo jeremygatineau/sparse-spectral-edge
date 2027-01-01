@@ -71,7 +71,7 @@ theorem compact_pairs [DecidableEq Γ] [Nonempty Γ] {d : ℝ≥0} (hd : 1 < (d:
   exact sub_add_cancel _ _
 
 set_option maxHeartbeats 500000 in
-theorem C32 [DecidableEq Γ] [Nonempty Γ] {d : ℝ≥0} (hd : 1 < (d:ℝ))
+theorem mixed_edge_limit [DecidableEq Γ] [Nonempty Γ] {d : ℝ≥0} (hd : 1 < (d:ℝ))
     {v : Γ → ℂ} (hv : ∀ i, ‖v i‖ = 1)
     (distinct : ∀ r s, r ≠ s → v r ≠ v s ∧ v r ≠ conj (v s))
     (z : ℕ → Γ → ℂ) (hz : ∀ n r, ‖z n r‖ = 1)

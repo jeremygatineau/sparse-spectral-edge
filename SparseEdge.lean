@@ -16,3 +16,6 @@ public import SparseEdge.Perron.PathMoments
 public import SparseEdge.Perron.PathDivision
 public import SparseEdge.Noise.RowVariance
 public import SparseEdge.Limit.PathCombinations
+public import SparseEdge.Giant.JointWindows
+public import SparseEdge.Giant.Comparison
+public import SparseEdge.Giant.Size

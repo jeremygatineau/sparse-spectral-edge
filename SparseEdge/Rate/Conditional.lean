@@ -1,6 +1,6 @@
 module
 
-public import SparseEdge.Process.C09
+public import SparseEdge.Process.Shifts
 public import SparseEdge.Rate.Replacement
 
 @[expose] public section

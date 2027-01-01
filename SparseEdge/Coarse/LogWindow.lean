@@ -15,7 +15,7 @@ of the density proportional to x^(1/3), so the inversion `power_count_in_probabi
 values below a_n (`count_at_width`). For the Bernoulli matrices the statistic is `scaledAt`, a scaled mean of the
 resolvent (`count_of_scaledAt`). Its variance is at most `1/(n a_n^(8/3) t²)` (`variance_scaledAt`). Where
 this tends to zero, the limit follows from the limit of the mean (`of_variance_limit`), as in `Coarse/Widths`.
-`width γ n = (log n)^(-γ)` is the width of C06. -/
+`width γ n = (log n)^(-γ)` is the logarithmic width. -/
 open Filter Topology MeasureTheory Real ProbabilityTheory
 open scoped NNReal
 noncomputable section

@@ -3,7 +3,7 @@ module
 public import SparseEdge.Eigen.SplitFamily
 public import SparseEdge.Nearby.Data
 public import SparseEdge.Nearby.Noise
-public import SparseEdge.Rate.C09
+public import SparseEdge.Rate.Microscopic
 
 @[expose] public section
 

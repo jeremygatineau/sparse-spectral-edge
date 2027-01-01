@@ -2,14 +2,14 @@ module
 
 public import SparseEdge.Assembly.Regular
 public import SparseEdge.Assembly.Model
-public import SparseEdge.C09
+public import SparseEdge.LeastSingular
 
 @[expose] public section
 
 
 /-! # Step 2 for the graph
 
-By the process limit `C09_process` at the single shift z_n = v + w/√n, the singular values of the pencil at the point w
+By the process limit `microscopic_process` at the single shift z_n = v + w/√n, the singular values of the pencil at the point w
 converge in law to a configuration without mass at infinity and with a positive first point. Therefore they are regular
 (`graph_regular`): the count at a fixed width is tight, and if the least singular value is above b, then
 
@@ -92,7 +92,7 @@ theorem moving_graph_regular (hv : ∀ r, ‖v r‖ = 1)
     rw [mul_zero, add_zero] at this
     refine this.congr fun n => ?_
     simp only [z]; push_cast; ring
-  obtain ⟨law, first⟩ := C09_process hd z (fun _ : Unit => v r) (fun _ => hv r) (fun _ => conv)
+  obtain ⟨law, first⟩ := microscopic_process hd z (fun _ : Unit => v r) (fun _ => hv r) (fun _ => conv)
     (fun _ _ ne => (ne rfl).elim) (fun _ h n => by
       have e : z () n = u n r+((√(n:ℝ))⁻¹ : ℝ)*w := by simp only [z]; push_cast; ring
       change (z () n).im = 0

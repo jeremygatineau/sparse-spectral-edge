@@ -74,7 +74,8 @@ private lemma candidate_window {C : ℝ} (hC : 0 ≤ C) : ∫ y, countWindow y �
     one_rpow, Real.zero_rpow (by norm_num)]
   ring
 
-/-- C06 inversion conditional on the unit transform and the countable scale family. -/
+/-- The inversion: the limits of the transform at scale one and at the countable family of scales give the limit of the
+number of points up to one. -/
 theorem power_count_in_probability {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsFiniteMeasure P] {C : ℝ} (hC : 0 ≤ C)
     (x : (n : ℕ) → Ω → Fin n → ℝ) (hx : ∀ n ω j, 0 ≤ x n ω j)

@@ -44,7 +44,7 @@ private lemma empty_edge [IsEmpty Γ] (hd : 1 < (d:ℝ)) (v : Γ → ℂ) (w : �
     fun i j h => (h (Subsingleton.elim i j)).elim
   have off : ∀ i, Tendsto (fun n : ℕ => √n*(‖z i n‖^2-1)) atTop (𝓝 0) := by simp [z]
   have t := joint_states (w := fun _ => 0) hd (fun n A i => cloud (MicroLaw.Closing.edgeMatrix d (z i n) A))
-    (C09_ginibre_joint hd z u hu (fun _ => tendsto_const_nhds) sep (by simp [z]) off).1
+    (random_edge_joint hd z u hu (fun _ => tendsto_const_nhds) sep (by simp [z]) off).1
     (perron_edge hd z hu (fun _ => tendsto_const_nhds) sep (by simp [z]) off)
   let add (p : ℝ × ℝ) : ℝ × State Γ := (p.1,fun i => isEmptyElim i,p.2)
   have c : Continuous add := continuous_fst.prodMk (continuous_const.prodMk continuous_snd)
@@ -109,7 +109,7 @@ theorem joint_singular_limit (hd : 1 < (d:ℝ)) (z : Γ → ℕ → ℂ) (hv : �
         fun r => ⨅ j, singularValues (MicroLaw.Closing.edgeMatrix d (z r n) A) j)) atTop
       (𝓝 ((jointEdge d v w).map withFirst)) :=
   joint_edge_of_states hd (k := fun n _ => n) (fun n A r => MicroLaw.Closing.edgeMatrix d (z r n) A)
-    (fun _ => (C09_ginibre_joint hd z v hv converges distinct real lim).1)
+    (fun _ => (random_edge_joint hd z v hv converges distinct real lim).1)
     (fun _ => perron_edge hd z hv converges distinct real lim)
 
 end SparseEdge.Limit
