@@ -1,0 +1,23 @@
+{
+  "challenge_module": "SparseEdgeChallenge.NoiseSensitivity",
+  "solution_module": "SparseEdgeSolution.NoiseSensitivity",
+  "theorem_names": [
+    "SparseEdge.NoiseSensitivity.critical_law_exists",
+    "SparseEdge.NoiseSensitivity.critical_law_proper",
+    "SparseEdge.NoiseSensitivity.redraw_limit",
+    "SparseEdge.NoiseSensitivity.completion_limit_effective",
+    "SparseEdge.NoiseSensitivity.completion_limit",
+    "SparseEdge.NoiseSensitivity.edge_stable",
+    "SparseEdge.NoiseSensitivity.edge_correlated",
+    "SparseEdge.NoiseSensitivity.conditional_mean_lost",
+    "SparseEdge.NoiseSensitivity.fixed_fraction",
+    "SparseEdge.NoiseSensitivity.conditional_mean_critical",
+    "SparseEdge.NoiseSensitivity.exists_covariance_pos",
+    "SparseEdge.NoiseSensitivity.conditional_mean_law",
+    "SparseEdge.NoiseSensitivity.degree_law",
+    "SparseEdge.NoiseSensitivity.singular_values_limit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

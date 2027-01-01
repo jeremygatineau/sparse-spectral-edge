@@ -16,4 +16,4 @@ lean-replay:
 	bash tools/lean_replay/replay.sh
 
 note:
-	set -e; cd note; for f in singular-values eigenvalues; do SOURCE_DATE_EPOCH=0 $(or $(TECTONIC),tectonic) -Z deterministic-mode $$f.tex; done
+	set -e; cd note; for f in singular-values eigenvalues noise-sensitivity; do SOURCE_DATE_EPOCH=0 $(or $(TECTONIC),tectonic) -Z deterministic-mode $$f.tex; done

@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor}
+\definecolor{accent}{HTML}{006965}
+\usepackage[colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{conjecture}{Conjecture}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lean}{\begingroup\small\catcode`\_=12 \leanaux}
+\newcommand{\leanaux}[1]{\nolinkurl{#1}\endgroup}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\title{Noise sensitivity at the spectral edge\\ of sparse random digraphs}
+\author{Jeremy Gatineau}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent We prove a noise sensitivity threshold of order $\sqrt n$ replaced edges, out of approximately $dn$, for the eigenvalues at the spectral edge of directed Erd\H os--R\'enyi graphs with $n$ vertices and fixed mean degree $d>1$. This extends our earlier result \cite{eig} on the edge eigenvalues of a single graph to the joint law of two graphs that differ by the replaced edges. Prior work located a noise sensitivity threshold for the top eigenvector of a Wigner matrix, at a fraction $n^{-1/3+o(1)}$ of the entries. If the number of replaced edges is asymptotic to a constant multiple of $\sqrt n$, the eigenvalues before and after, near fixed points of the effective edge, converge jointly, up to a constant factor in the scale, to the edge eigenvalues of two correlated Ginibre matrices. Far below the threshold they are equal in the limit, and far above it they are independent. The effective edge is the circle of radius $\sqrt{\lambda/d}$, where $\lambda$ is the Perron eigenvalue. Its random displacement from the unit circle, which breaks edge universality at fixed mean degree, is by contrast stable: it does not change at the scale of the eigenvalue spacing if a vanishing fraction of the edges is replaced, and it remains correlated with the original one if a fixed fraction less than one is. So if many more than $\sqrt n$ edges are unknown, but only a vanishing fraction, the known edges determine the position of the edge at this scale, but nothing about the eigenvalues there. The proofs are verified in Lean. This note states the results and outlines the proof.
+\end{abstract}
+
+\section{Introduction}
+A function of many independent variables is \emph{noise sensitive} if its values before and after a small random change of the variables are asymptotically uncorrelated \cite[Remark 1.1]{bks}. Usually a fixed fraction of the variables is changed, which can be arbitrarily small. Prior work showed that a vanishing fraction is enough for the top eigenvector of an $n\times n$ Wigner matrix. Bordenave, Lugosi and Zhivotovskiy proved that it is asymptotically orthogonal to the original one if the fraction of replaced entries is much larger than $n^{-1/3}$, and almost unchanged if it is below $n^{-1/3-o(1)}$ \cite[Theorems 1 and 2]{blz}. For the eigenvalues at the edge of a directed Erd\H os--R\'enyi graph of fixed mean degree, we prove that the critical fraction is of order $n^{-1/2}$, and we find the joint law at the threshold. The limit for a single graph is our earlier result (\lean{eigenvalues_perron_radius} and \lean{eigenvalues_all_directions} in the entry \lean{eigenvalues} \cite{eig}). It contains no information on the dependence of two graphs, since each of them has the law of a single graph, however many edges are replaced. The joint law therefore needs a separate proof. The joint edge limit of correlated Ginibre matrices, with which it is compared, is proved here as well.
+
+\paragraph{Replaced edges.} Let $A$ be the adjacency matrix of a directed Erd\H os--R\'enyi graph with mean degree $d>1$. Each entry is drawn again with probability $1-r_n$, independently of all others, so about $dn(1-r_n)$ edges are replaced. The eigenvalues of $A/\sqrt d$ fill the unit disk, apart from one near $\sqrt d$. At the edge their spacing is of order $n^{-1/2}$, and we compare them at this scale near fixed points of the effective edge, which is described below. If $\sqrt n\,(1-r_n)$ converges to a constant $h>0$, the eigenvalues before and after converge jointly, up to a constant factor in the scale, to the edge eigenvalues of two Ginibre matrices of size $m\to\infty$ with correlation $1-h/\sqrt{cm}$ between corresponding entries, where $c=d/(d-1)$. For $h=0$ they are equal in the limit, and for $h=\infty$ they are independent. At nonreal points the limits include the overlaps of the eigenvectors. On the effective edge, the small singular values of $A/\sqrt d$ minus a point have the same threshold. Changes of the matrix other than the random replacement of edges are not treated.
+
+\paragraph{The effective edge.} At fixed mean degree edge universality fails at every nonreal point of the unit circle, because the eigenvalues near the circle have a common random displacement of the order of their spacing (\lean{edge_universality_fails} in the entry \lean{eigenvalues}). It is the same at all points of the circle and comes from the fluctuation of the Perron eigenvalue $\lambda$. This displacement is stable: up to a small error it is a sum over paths of bounded length, and such a sum changes little if a vanishing fraction of the edges is replaced. On the effective edge, the circle of radius $\sqrt{\lambda/d}$, the displacement is zero. So the part of the limit that breaks universality is stable, and the universal part is sensitive.
+
+\paragraph{A fixed fraction.} If each entry is drawn again with a fixed probability $0<\varepsilon<1$, the eigenvalues measured from the effective edge are independent in the limit, but the positions of the edge are not. The fluctuations of $\lambda$ before and after converge to a Gaussian pair with correlation
+\[
+ \frac{(1-\varepsilon)(d-1)}{d-1+\varepsilon}.
+\]
+The paths with $k$ edges contribute the fraction $(d-1)d^{-k}$ of the variance, and the replacement reduces their covariance by the factor $(1-\varepsilon)^k$. The correlation tends to one for $\varepsilon\to0$, and it is smaller than $1-\varepsilon$, the correlation of a single entry.
+
+\paragraph{Unknown edges.} If many more than $\sqrt n$ edges are unknown, the known ones determine nothing about the eigenvalues at the effective edge. More exactly, let $B$ be the graph of the known edges, without a mark that shows where edges are missing, and let $Y$ be a bounded statistic of the eigenvalues near finitely many points of the effective edge that is almost surely continuous in the limit. Then the conditional mean $\E[Y(A)\mid B]$, the best approximation of $Y$ by a function of $B$ in mean square, converges to a constant. The reason is the identity
+\begin{equation}\label{bridge}
+ \E\bigl(\E[Y(A)\mid B]^2\bigr)=\E\,Y(A_1)Y(A_2),
+\end{equation}
+where $A_1$ and $A_2$ are two independent samples of the conditional law of $A$ given $B$. They are related in the same way as a graph and its copy with replaced edges, up to a change of $r_n$ that has no influence on the limits. At the threshold, the known edges determine a part of the variance of $Y$ but not all of it, unless $Y$ is constant in the limit.
+
+\paragraph{The origin of $\sqrt n$.} Any function of the graph is a linear combination of products of distinct centered entries. If each edge is known with probability $1-h/\sqrt n$, the conditional mean of a product of $k$ entries, given the known edges, has a mean square that is smaller by a factor of about $e^{-hk/\sqrt n}$. For such a statistic of the eigenvalues at the effective edge, the products that carry the variance have a number of factors of order $\sqrt n$. This explains the threshold but is not how it is proved: the degrees are obtained from the joint limits (Theorem~\ref{deg}).
+
+\paragraph{Summary.} The table describes the limit at the effective edge, at the scale $n^{-1/2}$, for statistics that are not constant in the limit. A statistic is determined if its conditional mean given the known edges is asymptotically equal to it.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\hline
+replaced or unknown edges & eigenvalues & statistic, given known edges & effective edge\\
+\hline
+many fewer than $\sqrt n$ & equal & determined & unchanged\\
+about $dh\sqrt n$, $0<h<\infty$ & correlated Ginibre & partly determined & unchanged\\
+many more than $\sqrt n$, but $o(n)$ & independent & not determined & unchanged\\
+a fixed fraction, less than one & independent & not determined & correlated\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Results}
+The entries of $A$ are independent, loops included, and equal to one with probability $p=d/n$. The Perron eigenvalue $\lambda$ is the spectral radius of $A$. Let $P_n(A)$ be its fluctuation and $c$ a constant,
+\[
+ P_n=P_n(A)=\sqrt n\,(\lambda/d-1),\qquad c=\frac d{d-1}.
+\]
+
+\paragraph{Windows.} The points of the edge are given by finitely many sequences $z_{s,n}$ on the unit circle. Their limits $v_s$ are distinct, no two of them are conjugate, and $z_{s,n}$ is real if $v_s=\pm1$. The \emph{window} of $A$ in the direction $z$ consists of the points
+\[
+ x_j=\sqrt{n/c}\;\bar z\,\bigl(\mu_j-\sqrt{\lambda/d}\,z\bigr)\qquad\text{for the eigenvalues }\mu_j\text{ of }A/\sqrt d,\text{ with multiplicity.}
+\]
+If $v_s$ is not real, the window also contains the overlaps $o_{ij}=\Tr(\Pi_i\Pi_j^*)/\sqrt{cn}$ of the spectral projectors $\Pi_i$ of simple eigenvalues. All results hold jointly for the eigenvalues and these overlaps. Windows converge in the vague topology of the measures $\sum_i\delta_{x_i}$ and $\sum_{i,j}\delta_{(x_i,x_j,o_{ij})}$. The windows of $A$ in all directions together are denoted by $\mathcal W(A)$.
+
+\paragraph{Known parts.} Some parts of the theorems below concern a single Gaussian matrix or a single graph. Some of these are known from the literature, others are results of two other entries of this repository. The sources are given with each theorem. The two entries are \lean{singular-values} and \lean{eigenvalues}. The prefixes of their Lean names are \lean{SparseEdge.SingularValueLimits} and \lean{SparseEdge.EigenvalueLimits}.
+
+\paragraph{Correlated Ginibre matrices.} Let $G_1,\dots,G_k$ be jointly Gaussian standard Ginibre matrices of size $m$, all real or all circular complex, in which corresponding entries of any two matrices have correlation $\rho_m\in[0,1]$ and all other entries are independent. Their edge windows consist of the points $\sqrt m\,(\mu-1)$ for the eigenvalues $\mu$ of $G_i/\sqrt m$ and, in the complex case, of the overlaps divided by $\sqrt m$.
+
+\begin{theorem}[Limit laws]\label{crit}
+If $\sqrt m\,(1-\rho_m)\to\tau\in[0,\infty]$, the edge windows of $G_1,\dots,G_k$ converge jointly in law. The limit $\EE_k(\tau)$ depends only on $k$, $\tau$ and the field. The windows are equal at $\tau=0$ and independent at $\tau=\infty$, and the law of a single window does not depend on $\tau$. Almost surely each window has countably many points, and those of a complex window are distinct.
+\end{theorem}
+
+For the eigenvalues of a single matrix a part of this theorem is known. In the complex case the correlation functions at the edge converge \cite[Theorem C.1(2)]{bs}. The eigenvalues form a determinantal process, so convergence in law follows by \cite[Theorem 5]{sos}, and the points of the limit are distinct by \cite[Theorem 4(d)]{sos}. For real matrices of even size the correlation functions converge by \cite[Theorem 12]{bs}. The other limits for a single matrix are results of the entry \lean{eigenvalues}: \lean{edge_process_exists} for the eigenvalues of real and complex matrices of every size, and \lean{edge_law_exists} for a complex matrix jointly with its overlaps. The limit for a single matrix gives those for equal copies, $\rho_m=1$, and for independent copies, $\rho_m=0$. The joint limit for all other correlations is proved here. This includes the sequences with $\tau=0$ or $\tau=\infty$ in which $\rho_m$ is not equal to $1$ or $0$.
+
+\paragraph{Replaced edges.} Each entry of $A$ is retained with probability $r_n$. In the \emph{redrawn copy} of $A$ all other entries are replaced by independent ones with the same law. In the \emph{known graph} $B$ they are replaced by zero, without a mark that shows where. A \emph{completion} of $B$ is a sample of the conditional law of $A$ given $B$. In it each absent edge is added independently with probability $(p-r_np)/(1-r_np)$. We suppose
+\[
+ \sqrt n\,(1-r_n)\longrightarrow h\in[0,\infty].
+\]
+For $0<h<\infty$ the mean number of missing edges is asymptotic to $dh\sqrt n$.
+
+\begin{theorem}[Noise sensitivity]\label{redraw}
+The windows of $A$ and of its redrawn copy, each on its effective edge, converge jointly. In the limit different directions are independent, and the pair of windows in the direction $s$ has the law $\EE_2(h/\sqrt c)$, real for $v_s=\pm1$ and complex otherwise. In particular the two windows are equal for $h=0$ and independent for $h=\infty$. In the same way the windows of $k$ independent completions of $B$ converge jointly to $\EE_k(h/\sqrt c)$.
+\end{theorem}
+
+The limit for a single graph, which is the case $k=1$, is a result of the entry \lean{eigenvalues}: for nonreal $v_s$, with the overlaps, \lean{eigenvalues_perron_radius}, and for all directions, without them, \lean{eigenvalues_all_directions}. If real and nonreal $v_s$ occur together, the joint limit with the overlaps is not contained there.
+
+The position of the edge behaves differently. It is described by the path sum of the known graph,
+\[
+ Z(B)=\sum_{k\ge1}\frac1{\sqrt n\,d^k}\sum_{x_0,\dots,x_k\ \text{distinct}}\ \prod_{l=1}^k\,(B_{x_{l-1}x_l}-r_np).
+\]
+
+\begin{theorem}[Stability of the effective edge]\label{stable}
+Let $r_n\to1$. Then $P_n(A)-Z(B)\to0$ in probability, and $P_n(A)-P_n(A')\to0$ in probability for the redrawn copy $A'$ of $A$.
+\end{theorem}
+
+The effective radius is $\sqrt{\lambda/d}=1+P_n/(2\sqrt n)+O_{\mathbb P}(1/n)$. So for $r_n\to1$ it is determined by the known edges, up to an error $o(n^{-1/2})$ in probability.
+
+\begin{theorem}[A fixed fraction]\label{fixed}
+Let $r_n=r\in[0,1]$ be fixed, and let $A'$ be the redrawn copy of $A$. Then $(P_n(A),P_n(A'))$ converges in law to a centered Gaussian pair with the variances $1/(d-1)$ and the correlation $r(d-1)/(d-r)$.
+\end{theorem}
+
+The limit law of $P_n(A)$ for a single graph is part of a theorem of the entry \lean{singular-values} (\lean{singular_values_deterministic_shift}). The joint limit for the two graphs is proved here.
+
+For $r<1$ Theorem~\ref{redraw} applies with $h=\infty$. So the windows at the effective edge are independent in the limit, although the positions of the edge are correlated for $r>0$.
+
+\paragraph{Local statistics.} An example of a local statistic is the indicator that a given disk in a complex window contains an eigenvalue. In general a \emph{local statistic} $Y$ is a bounded measurable function of the windows that is continuous at almost every limiting family of windows. Here a window is regarded as a pair of locally finite measures, and the continuity is only required along those pairs that come from points. The indicator is continuous at almost every limit, since the limiting points have a bounded mean density and therefore almost surely avoid the boundary of the disk. The number of eigenvalues in a disk is not bounded, so this definition does not cover it. We write $\E[Y\mid B]$ for the conditional mean of $Y(\mathcal W(A))$ given $B$. Let
+\[
+ L(h)=\operatorname{Cov}\bigl(Y(W_1),Y(W_2)\bigr)
+\]
+for the two limiting families of windows $W_1$, $W_2$ of Theorem~\ref{redraw}. So $L(0)$ is the variance of $Y$ in the limit.
+
+\begin{theorem}[The known edges and the local statistics]\label{known}
+Let $Y$ be a local statistic of the windows at the effective edge.
+
+\textup{(i)} The variance of $\E[Y\mid B]$ converges to $L(h)$, and $L(\infty)=0$. If $L(0)>0$ and $0<h<\infty$, then $0<L(h)<L(0)$. If some $v_s$ is not real, there are local statistics with $L(0)>0$.
+
+\textup{(ii)} If $h<\infty$, the conditional mean $\E[Y\mid B]$ converges in law. The limit is the only probability measure whose $k$-th moment, for every $k$, is the mean of $Y(W_1)\cdots Y(W_k)$ for the limiting windows of $k$ completions.
+\end{theorem}
+
+For $h=\infty$ the conditional mean therefore converges in mean square to a constant, the mean of $Y$ in the limit.
+
+The next theorem gives the reason for the threshold. Let $\|Y^{=k}\|^2$ be the sum of the squares of the coefficients of $Y(\mathcal W(A))$ for all products of $k$ distinct normalized entries \mbox{$(A_e-p)/\sqrt{p(1-p)}$}.
+
+\begin{theorem}[Degrees]\label{deg}
+The measures $\sum_{k\ge1}\|Y^{=k}\|^2\,\delta_{k/\sqrt n}$ converge weakly on $[0,\infty]$ to a measure $\sigma$ without mass at $0$ and $\infty$, and $L(h)=\int e^{-hx}\,d\sigma(x)$ for $0\le h<\infty$.
+\end{theorem}
+In the proof the order is reversed: the degrees are obtained from the joint limits of completions.
+
+\paragraph{The unit circle.} The windows can also be measured from the unit circle, with $1$ in place of $\sqrt{\lambda/d}$ in the definition of $x_j$. Their common displacement then appears in the limit. For a real number $q$ let $Q(q)$ be the mean of the local statistic $Y$ for the limiting windows of Theorem~\ref{redraw}, displaced by $q/(2\sqrt c)$ along the real axis. The path sum $Z(A)$ of the whole graph is defined like $Z(B)$, with $p$ in place of $r_np$.
+
+\begin{theorem}[The unit circle]\label{unit}
+\textup{(i)} Suppose that $\sqrt n(1-r_n)\le n^\theta$ for large $n$, with some $\theta<1/16$. This holds if $h<\infty$. Then the windows of the completions converge jointly with their values of $P_n$, which have the same limit $P\sim N(0,1/(d-1))$. The limiting windows are those of Theorem~\ref{redraw}, which are independent of $P$, displaced by $P/(2\sqrt c)$ along the real axis.
+
+\textup{(ii)} If $h=\infty$ and $r_n\to1$, then $\E[Y\mid B]-Q(Z(B))\to0$ in mean square.
+
+\textup{(iii)} Theorems~\ref{known} and~\ref{deg} hold on the unit circle with these changes: in Theorem~\ref{known}(i) and Theorem~\ref{deg} the statistic $Y$ is replaced by the residual $Y-Q(Z(A))$, and $L(h)$ is the mean of the covariance given $P$.
+\end{theorem}
+
+For a single graph part (i) is a result of the entry \lean{eigenvalues}. For nonreal $v_s$, with the overlaps, it is \lean{eigenvalues_deterministic_shift}, and for all directions, without them, it is \lean{eigenvalues_all_directions}. By Theorem~\ref{stable} the known edges determine the displacement. By (ii) they determine nothing else about the windows in the limit.
+
+If a fixed fraction of the edges is replaced, the original graph determines only a part of the displacement. For $r\in[0,1]$ let $Z_r(A)$ be the path sum $Z(A)$ with the additional weight $r^k$ for the paths with $k$ steps.
+
+\begin{theorem}[Local statistics after a fixed fraction]\label{fixedstat}
+Let $r_n=r\in[0,1)$ be fixed, let $A'$ be the redrawn copy of $A$, and let $Y$ be a local statistic at the unit circle. Then
+\[
+ \E[Y(\mathcal W(A'))\mid A]-\E\bigl[Q(Z_r(A)+\xi)\mid A\bigr]\to0\quad\text{in mean square},\qquad \xi\sim N\Bigl(0,\frac1{d-1}-\frac{r^2}{d-r^2}\Bigr),
+\]
+where $\xi$ is independent of $A$. The same holds at the effective edge, where $Q$ is constant.
+\end{theorem}
+
+\paragraph{Small singular values.} The eigenvalues near a point of the edge are related to the small singular values of $A/\sqrt d$ minus this point, which are of order $n^{-3/4}$. These have the same threshold. For a single graph their limit is the subject of the entry \lean{singular-values}, for one point near each direction. On the unit circle it is \lean{singular_values_deterministic_shift}, and at the effective edge \lean{singular_values_perron_radius}. For a single Ginibre matrix the limit of the correlation kernel is known in the complex case \cite[Theorem 1.2]{fl}, with $r=0$ and $\nu_0=0$ in the notation there, and the limit of the density in the real case \cite[Theorem 2.1]{cesreal}. For a matrix $M$ and $\kappa>0$ let $N_\kappa(M)=\sum_j\kappa^2/(\sigma_j^2+\kappa^2)$ be the smoothed number of singular values $\sigma_j$ of $M$ below $\kappa$. We use it for the matrices
+\[
+ M_{s,w}(A)=c^{-1/4}n^{3/4}\Bigl(\frac{A}{\sqrt d}-R\,z_{s,n}-\sqrt{\frac cn}\,w\Bigr),\qquad w\in\mathbb C,
+\]
+where $R=\sqrt{\lambda/d}$ and $w=0$ at the effective edge, and $R=1$ on the unit circle.
+
+\begin{theorem}[Small singular values]\label{sing}
+On the unit circle suppose in addition that $\sqrt n(1-r_n)\le n^\theta$ for large $n$, with some $\theta<1/16$. For finitely many directions $s$, offsets $w$ and widths $\kappa$ the numbers $N_\kappa(M_{s,w}(A_i))$ for $k$ independent completions $A_1,\dots,A_k$ of $B$ converge jointly in law. The limit is that of the numbers $N_\kappa$, as $m\to\infty$, for the matrices
+\[
+ m^{3/4}\Bigl(\frac{G_i}{\sqrt m}-1-\frac{\bar v_sw-q}{\sqrt m}\Bigr),\qquad i=1,\dots,k,
+\]
+for any correlations with $\sqrt m\,(1-\rho_m)\to h/\sqrt c$. The Ginibre matrices $G_i$ of Theorem~\ref{crit} are real for $v_s=\pm1$, complex otherwise, and independent for different $s$. At the effective edge $q=0$. On the unit circle $q=P/(2\sqrt c)$ for one variable $P\sim N(0,1/(d-1))$, the same for all matrices and independent of them.
+\end{theorem}
+
+The correlations $\rho_m=1$ and $\rho_m=0$ are possible for $h=0$ and $h=\infty$. So the limits for different completions are equal for $h=0$, and for $h=\infty$ they are independent, on the unit circle given $P$.
+
+\paragraph{Several times of separation.} Completions can also separate one after the other, like the leaves of a rooted tree. Two completions $i\ne j$ then have the joint law of a graph and its redrawn copy with the retention probability $e^{-h_{ij}/\sqrt n}$, and the time of separation $h_{ij}$ depends on the pair. If all $h_{ij}$ are at most $n^{1/16}$ and converge in $[0,\infty]$, the library has the joint limit of the Perron eigenvalues of all completions and of countably many of their statistics, which are sums over the windows and smoothed counts of small singular values (\lean{SparseEdge.Prediction.successive_splits}). The numbers $P_n$ of all completions have one common limit $P$. Given $P$, the statistics have the limit for Ginibre matrices $G_i$ in which the correlation $\rho_{ij}$ of $G_i$ and $G_j$ satisfies $\sqrt m\,(1-\rho_{ij})\to\lim h_{ij}/\sqrt c$, displaced on the unit circle as in Theorem~\ref{unit}. This result is not among the statements of Section~\ref{leanst}, where all completions separate at one time. The proofs of all theorems above except Theorems~\ref{stable} and~\ref{fixed} go through it.
+
+\section{Relation to earlier work}
+Coste and Zhu proved for the same matrices that the support of the limiting eigenvalue law of $A/\sqrt d$ has outer radius one \cite[Theorem 1]{cz} and that all eigenvalues of fixed rank but the first have modulus $1+o(1)$ \cite[Corollary 2]{cz}. Their Lean proof also shows that the support is the whole disk. The limiting law had been constructed by Sah, Sahasrabudhe and Sawhney \cite[Theorem 1.1]{sss}. These results locate the edge. The present ones compare the eigenvalues around it for two graphs, with an independent proof. For the edge of a single matrix, Cipolloni, Erd\H os and Schr\"oder \cite[Theorem 1]{ces} proved Ginibre statistics for dense matrices and He \cite[Theorem 1.1]{he} for directed graphs whose mean degree is at least a small power of $n$. The joint law of an eigenvalue and its diagonal overlap at the edge was found by Fyodorov for Ginibre matrices, real \cite[(2.10)]{fyo18} and complex \cite[(2.25)]{fyo18}, and Osman \cite[Theorem 1.1(ii)]{osman} proved that it is universal for dense matrices. For real matrices both results concern the real eigenvalues.
+
+\emph{Noise sensitivity.} The notion is due to Benjamini, Kalai and Schramm \cite{bks}, who defined it for Boolean functions and characterized it by the weight of the low degrees in the Fourier expansion \cite[Theorem 1.9]{bks}. Theorem~\ref{deg} describes the same weights for the local statistics. Earlier results on noise sensitivity for random matrices concern eigenvectors of symmetric matrices, such as \cite[Theorems 1 and 2]{blz}, and the largest modulus of a Gaussian matrix, for which Ma and Meng \cite[Theorem 2]{mm} also found the joint limit at the critical scale. The present ones concern all eigenvalues near fixed points of the edge of a sparse non-symmetric matrix, and the part that is determined by the known entries.
+
+\emph{Symmetric matrices.} Bordenave, Lugosi and Zhivotovskiy showed that the top eigenvector of a Wigner matrix is asymptotically orthogonal to the original one if many more than $n^{5/3}$ entries are resampled \cite[Theorem 1]{blz}, and close to it well below this order \cite[Theorem 2]{blz}. Bordenave and Lee \cite[Theorems 1.3--1.6]{bl} and Lee \cite[Theorems 2.1 and 2.3]{lee} treated sparse matrices and undirected graphs of growing degree, Wang \cite[Theorems 1 and 2]{wang} principal components, and Zhu and Kunisky \cite[Theorem 1.15, Corollary 1.16]{zk} all eigenvectors. Sodin \cite[Theorem 1]{sodin} found the joint edge limit of time-dependent Wigner matrices and their corners. Bao, Cipolloni, Erd\H os, Henheik and Kolupaiev \cite[Theorems 2.2--2.4]{bao} proved a transition of the same kind for the top eigenvalues of a Wigner matrix and its minors. Kolupaiev \cite[Theorem 2.4, Example 2.5]{kol} showed that eigenvalues in the bulk of two almost fully correlated matrices are asymptotically independent, under an optimal condition.
+
+\emph{Perron eigenvalue.} Hazra, Kriukov and Mandjes \cite{hkm} considered an undirected Erd\H os--R\'enyi graph with a fixed edge probability, whose edges appear and disappear independently in time. They proved that the fluctuations of the largest eigenvalue converge to a Gaussian process \cite[Theorem 3.1]{hkm}. Its correlation is that of a single edge. At fixed mean degree the paths of every length contribute. So the correlation in Theorem~\ref{fixed} is smaller than the correlation $r$ of a single entry for $0<r<1$, and it tends to $r$ for $d\to\infty$.
+
+\emph{Correlated non-Hermitian matrices.} For the largest modulus of a complex Ginibre matrix Ma and Meng found the dynamical limit \cite[Theorem 1]{mm} and the critical size of a perturbation \cite[Theorem 2]{mm}, where one minus the correlation is of order $(n\log n)^{-1/2}$. In a fixed direction it is $n^{-1/2}$. Tribe and Zaboronski \cite[Theorem 2]{tz} computed the two-time correlation of the parity of the number of real eigenvalues to the left of a point, for real Ginibre matrices in the bulk. Jana and Rani \cite[Theorem 3.2]{jr} proved a joint Gaussian limit for linear statistics of two correlated matrices on the macroscopic scale. Bourgade, Cipolloni and Huang \cite[Theorems 2.2 and 2.3]{bch} proved a Gaussian limit, in space and time, for linear statistics of the eigenvalues and so for the logarithm of the characteristic polynomial as a random field. Fyodorov and Lacroix-A-Chez-Toine \cite[(4) and (5)]{flt} derived, and Fyodorov \cite[Conjecture 3.1]{fyo} conjectured, parametric correlations in the bulk by methods of theoretical physics.
+
+\emph{Inside the disk.} The theorems of this note concern the edge of the spectrum. Inside the disk far fewer replaced edges are expected to be critical. The following conjecture is not part of the formal proof. The eigenvalues near $z$ are described by the points $\sqrt n\,(\mu_j-z)$, in the vague topology. Two such families of points are called asymptotically independent if $\E fg-\E f\,\E g\to0$ for all bounded continuous functions $f$ of the first and $g$ of the second.
+
+\begin{conjecture}
+Let $z$ be fixed and nonreal with $0<|z|<1$, and suppose that $\sqrt d\,z$ is not a root of unity. Let $A'$ be the redrawn copy of $A$ with the retention probability $r_n$.
+
+\textup{(i)} If $n(1-r_n)\to\infty$, however slowly, then the eigenvalues of $A/\sqrt d$ and of $A'/\sqrt d$ near $z$ are asymptotically independent at the scale $n^{-1/2}$.
+
+\textup{(ii)} If $n(1-r_n)\to b$ with $0<b<\infty$, then they are asymptotically neither equal nor independent.
+\end{conjecture}
+
+By the conjecture, a bounded number of replaced edges is critical inside the disk, compared with $\sqrt n$ at the edge. The reason is the size of the overlaps. The replacement of one edge is expected to move an eigenvalue by about $\sqrt O/n$, where $O=\Tr(\Pi\Pi^*)$ is the overlap of the eigenvalue with itself, and $O$ is of order $\sqrt n$ at the edge and of order $n$ inside the disk. The displacements by $k$ edges are expected to add like the steps of a random walk, to about $\sqrt{kO}/n$. This reaches the spacing $n^{-1/2}$ if $k$ is of order $n/O$. For Gaussian matrices the corresponding scale in the bulk is $1-\rho$ of order $1/n$. It appears in the formula of \cite[(4) and (5)]{flt} for complex matrices and in \cite[Theorem 2]{tz} for the real eigenvalues of real ones.
+
+\emph{Ingredients.} For one bit, and after exchanging zeros and ones, the relation between missing and replaced edges in Section~\ref{outline} is \cite[Lemma 6.3]{kllm}. The eigenvalue density of complex Ginibre matrices, used for the last claim of Theorem~\ref{known}(i), had an earlier Lean proof in the library of \href{https://palomar-registry.org/entry?id=PALOMAR-2026-10-09-000001}{PALOMAR-2026-10-09-000001}.
+
+A literature search on 30 and 31 December 2026 found no earlier joint limit law, for sparse graphs or for Gaussian matrices, of the eigenvalues or the small singular values of two correlated non-Hermitian matrices in a window at a fixed point of the edge, no earlier limit theorem for the conditional law of such windows given a part of the matrix, no earlier joint limit law of the Perron eigenvalue of a directed random graph before and after the replacement of edges, and no earlier result on the noise sensitivity of the eigenvalues of a directed random graph.
+
+\section{Outline of the proof}\label{outline}
+Names in typewriter font are those of the Lean library, without the common prefix \lean{SparseEdge.Prediction}. The theorems in Section~\ref{leanst} have the prefix \lean{SparseEdge.NoiseSensitivity}. File names are relative to \lean{SparseEdge/} unless they begin with \lean{SparseEdgeSolution}.
+
+\paragraph{Replaced and unknown edges.} The statement on a redrawn copy follows from the one on two completions. Two independent completions of $B$ have the joint law of a graph and its redrawn copy in which each entry is kept with probability $\rho=r_n(1-p)/(1-r_np)$ (\lean{pair_law}). This is an identity for each entry. Since $\sqrt n(1-\rho)$ and $\sqrt n(1-r_n)$ have the same limit, the first part of Theorem~\ref{redraw} follows from the last one with $k=2$. The library parametrizes the missing part by a time $h_n\in[0,\infty]$ with $\rho=e^{-h_n/\sqrt n}$, so $h_n=\sqrt n\log\frac{1-r_np}{r_n(1-p)}$, and $h_n=\infty$ for $r_n=0$. Then $h_n\to h$. If $r_n\to1$, then $h_n\le2\sqrt n(1-r_n)$ for large $n$, so the assumption of Theorem~\ref{unit}(i) gives $h_n\le n^{1/16}$ for large $n$. For a redrawn copy the time is given by $e^{-h_n/\sqrt n}=r_n$. The known graphs at increasing times form a Markov chain. We write $A_h$ for the known graph at the time $h$, so $A_0=A$, and let $T=n^{1/16}$. The library allows completions that separate at several times. The outline describes the case of one time $h$, to which the statements of Section~\ref{leanst} refer. In general the correlations below are $1-h_{ij}/T$, and in the proof of independence groups of copies take the place of single copies.
+
+\paragraph{Windows and counts.} The windows are determined by smoothed counts of small singular values, so it is enough to find the joint limits of these counts. For a shift $z+w/\sqrt n$ let $K_w(h)$ be the matrix $A_h/\sqrt d$, with its mean replaced by that of $A/\sqrt d$, minus the shift, in units of $n^{-3/4}$. The proof works with the smoothed counts $R_\kappa=\Tr\kappa^2(KK^*+\kappa^2)^{-1}$ of small singular values, for finitely many $w$ and $\kappa$ at once. The eigenvalues follow from the counts by Girko's formula, since very small and very large widths contribute little, uniformly in $n$ (\lean{Eigen/SplitLimit.lean}). For the overlaps, let $J(w)$ be the inverse of the matrix at $w$. Counts at small widths give $\Tr J(w)J(w)^*$. After removal of the poles this is the diagonal of a kernel which is analytic in $w$ and antianalytic in $w'$. The diagonal determines the kernel $\Tr J(w)J(w')^*$, and its residues are the overlaps (\lean{Limit/Recover.lean}). These arguments concern each copy separately, so any two families of copies with the same joint counts in the limit have the same joint windows (\lean{splits_compare} for completions and the Gaussian model, \lean{reads_agree} for two Gaussian families). A disk of radius $r$ contains two eigenvalues of a complex Ginibre window with probability $O(r^4)$, uniformly in its size, since the density of pairs of eigenvalues is bounded. So the points are distinct in the limit (\lean{coupled_consistent}).
+
+\paragraph{Given $A_T$, the completions are Gaussian copies.} Let the completions separate at a time $h\le T$. Their edges are added to $A_T$ in two steps, first common edges from $T$ to $h$, then independent ones from $h$ to $0$. In the mean of a smooth function of the counts, both can be replaced by Gaussian matrices, with an error that tends to zero uniformly in $h$ (\lean{replace_splits}, by induction on the number of completions). In the proof the edges are replaced gradually by Gaussian noise of the same variance. Up to negligible terms, the second-order terms of edges and noise differ by products of resolvents at two shifts, which may be equal. These products are small in the mean, because different directions are neither equal nor conjugate and complex matrices are used only at nonreal directions (\lean{replace_step}). So given $A_T$ the completions have, up to $o(1)$ in such means, the counts of
+\begin{equation}\label{copies}
+ K_w(T)+\sqrt T\,G_i,\qquad G_1,\dots,G_k\text{ Gaussian with correlation }\rho=1-h/T .
+\end{equation}
+The matrices $G_i$ are real for $v_s=\pm1$ and complex otherwise, the same for all $w$ near one direction and independent for different directions.
+
+\paragraph{One noise for all copies.} The joint counts of the copies depend on the matrices $K_w(T)$ only through a few traces. This is shown by a reduction to a single Gaussian matrix, for one direction at a time.
+
+The statement for a single matrix is the following. Let $\Delta_q$ be invertible matrices and $J_q=\Delta_q^{-1}$. For a single Gaussian matrix, $G_i=G$ for all $i$, the counts of $\Delta_q+\sqrt T\,G$ depend, up to a small error, only on the traces $T^2\Tr J_qJ_{q'}^*$, provided the traces $T^4\Tr J_{q_1}J_{q_2}^*J_{q_3}J_{q_4}^*$ are all close to one constant, the norms $T\|J_q\|$ are at most a negative power of $T$, and the numbers $T^2\Tr J_qJ_{q'}^*$ differ from $T$ by at most $\sqrt T$ (\lean{Pencil/Data.lean}). If $G$ is real, the list must also contain the complex conjugate of each $\Delta_q$. This is no restriction, since a matrix and its conjugate have the same counts.
+
+Correlated copies can be reduced to this case. They have the form $G_i=\sum_la_{il}N_l$ with independent Gaussian matrices $N_l$ and unit vectors $a_i$, for example $a_i=(\sqrt\rho,0,\dots,\sqrt{1-\rho},\dots,0)$. Let $U_i$ be an orthogonal matrix with one more row and column, whose last column is $(a_i,0)$. For a large number $S$ let $\widehat\Delta_{q,i}=(U_i\otimes1)(S\oplus\Delta_q)$, with $S$ times the identity on all blocks but the last. Counts do not change under unitary factors. So one Gaussian matrix $\widehat G$ of the larger size acts on $S\oplus\Delta_q$ through $(U_i\otimes1)^*\widehat G$, whose last block is a copy $G_i$, and for $S\to\infty$ the contribution of the other blocks tends to zero (\lean{rowTurned_mean}). In the traces each factor $J_qJ_{q'}^*$ that belongs to two different copies is multiplied by $\rho$ (\lean{rowTurned_gram}, \lean{rowTurned_quart}). So $\rho$ enters only through $T(1-\rho)$.
+
+The comparison applies as long as this number is at most a small multiple of $\sqrt T$. In this range two families have nearly the same joint counts if the numbers $T^2\Tr J_qJ_{q'}^*-T$, the constants for the traces of order four and the values of $T(1-\rho)$ nearly agree. Their sizes and times may differ (\lean{mixed_close}, \lean{mixed_times}). For Ginibre matrices of sizes $m\le m'$ the counts agree up to a negative power of $m$, if $\sqrt m(1-\rho)=\sqrt{m'}(1-\rho')$ is at most $m^{1/4}/8$ (\lean{mixed_canonical_close}). The windows are tight, so they have a limit in law along a subsequence, and by this comparison all sequences of sizes have the same limit. This gives $\EE_k(\tau)$ for $\tau<\infty$. The case $\tau=\infty$ is added below, and \lean{gaussian_limits} states the limit for all $\tau$.
+
+\paragraph{The traces of the known graph.} The traces of $K_w(T)^{-1}$ are asymptotically those of a Ginibre matrix at a displaced point, with the same displacement in all directions. For $T=n^\theta$ with $0<\theta\le1/16$ and $J_w=K_w(T)^{-1}$,
+\begin{equation}\label{traces}
+ T^2\Tr J_wJ_{w'}^*=T+P_T-\bar zw-z\bar w'+o(1),\qquad T^4\Tr J_{w_1}J_{w_2}^*J_{w_3}J_{w_4}^*=c+o(1)
+\end{equation}
+in probability, where the random number $P_T$ does not depend on $w$ or $z$ (\lean{data_at}).
+
+This is first proved for each single shift, together with $T\|J_w\|\le T^{-1/8}$ (\lean{Early.good_uniform}). So with high probability it holds outside a set of shifts of small area. A first moment formula shows that the zeros of $\det K_w(T)$, smoothed at the widths $1$ and $T$, have a small total mass in every fixed disk. The width $1$ then gives that there are no zeros in the disk, so $J_w$ is analytic there. The width $T$ gives that $TJ_w$ is nearly constant in the Hilbert--Schmidt norm. With the mean value property the estimates extend to all shifts in the disk (\lean{Nearby/DataDisk.lean}). So the comparison for a single Gaussian matrix applies to $K_w(T)$ (\lean{admissible_at}).
+
+The number $P_T$ is asymptotically equal to the path sum of the original graph and to the fluctuation $P_n$ of its Perron eigenvalue (\lean{common_paths}, \lean{common_perron}). The traces \eqref{traces} are also those of a Ginibre matrix of size $m\approx T^2/c$ at the points $(\bar zw-P_T/2)/\sqrt c$, with widths multiplied by a constant. So the window is displaced by $P_T/(2\sqrt c)$, and the correlation $1-h/T$ corresponds to $\sqrt m(1-\rho)\approx h/\sqrt c$.
+
+\paragraph{Independence at large distance.} The independence of Gaussian copies at large distance is deduced from the graph, where completions of one known graph are exactly independent. The claim is that Gaussian copies become independent for $\sqrt m(1-\rho)\to\infty$, uniformly in $m$. For a smooth function $F$ of the counts of one copy let
+\[
+ g_m(\rho,w)=\E\,F(\text{copy }1)F(\text{copy }2)-(\E F)^2 .
+\]
+This number is nonnegative. For copies that separate like the leaves of a tree, in particular if all correlations are equal, it bounds the dependence on all copies whose correlation with copy $1$ is at most $\rho$: for $|F|\le1$ and a function $H$ of these copies with $|H|\le1$,
+\[
+ \bigl|\E\,F(\text{copy }1)\,H-\E F\;\E H\bigr|\le\sqrt{g_m(\rho,w)} .
+\]
+To see this, $F(\text{copy }1)$ is replaced by its average over many copies that have the correlation $\rho$ with one another and the same correlations as copy $1$ with the others. Such copies exist, since the enlarged family again has the structure of a tree. The replacement does not change the left side, and the variance of the average tends to $g_m(\rho,w)$ (\lean{branch_split}). So it is enough to show that $g_m$ is small at one large distance $\sqrt m(1-\rho)$.
+
+The other ingredient is a graph with $d=2$, with one direction, $1$ for real and $i$ for complex matrices, and two completions that separate at $h=n^{1/64}$. The mean of the product of $F$ over them can be computed in two ways.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Given $A_T$, $T=n^{1/16}$, they are Gaussian copies with $T(1-\rho)=h$, which is still small against $\sqrt T$. So the mean is a mean over $P_T$ of the Gaussian mean for two copies.
+\item Given $A_h$ they are exactly independent. The conditional mean of each is, up to $o(1)$, the Gaussian mean of $F$ for one copy of size $\approx h^2/c$ at the points given by $P_h$, by the replacement and \eqref{traces} at the time $h$. So the mean is a mean over $P_h$ of a square.
+\end{itemize}
+By the comparison of sizes the Gaussian means for one copy of the sizes $h^2/c$ and $T^2/c$ are close, and $P_T-P_h\to0$ in probability. So the mean of $g_m$, $m\approx T^2/c$, over the random point given by $P_T$ tends to zero (\lean{slow_gap_mean}). As $g_m\ge0$ is equicontinuous in $w$ and $P_T$ is close to $0$ with positive probability, $g_m$ tends to zero at each point along this one sequence of sizes and distances (\lean{slow_gap_point}). The comparison of sizes extends this to all larger sizes at the same distance (\lean{canonical_decays}), and the inequality above to all larger distances. In particular $\EE_k(\infty)$ is the law of independent copies (\lean{split_canonical}, \lean{gaussian_independence}).
+
+\paragraph{All distances at once.} Two families with traces \eqref{traces} and the same number $P_T$ have the same joint counts up to $o(1)$, uniformly in $\rho\in[0,1]$ (\lean{data_agree}). It is enough to consider sequences for which $T(1-\rho)$ converges in $[0,\infty]$. For a finite limit this was shown above. For the limit $\infty$ the two families have nearly the same $g$ at each fixed distance, so $g$ is small at a large distance for both, and by the inequality above both means are close to products of the means of single copies. This applies to $K_w(T)$ and to the Ginibre model (\lean{split_products}), and gives the limits of all counts, jointly with $P_n$ (\lean{split_graph}), hence those of the windows for $h_n\le T$ (\lean{completions_scores}, \lean{completions_early}). On the effective edge the displacement $P/(2\sqrt c)$ is cancelled, since $\sqrt{n/c}\,(\sqrt{\lambda/d}-1)\to P/(2\sqrt c)$. This proves Theorem~\ref{unit}(i) and the case $h_n\le T$ of Theorem~\ref{redraw}.
+
+\paragraph{Later times.} If $h<\infty$, then $h_n\le T$ for large $n$. The case $h=\infty$ without this bound follows by monotonicity. Let $f$ be a bounded continuous function of the windows on the effective edge. The variance of $\E[f\mid A_t]$ decreases in $t$. At the times $\min(h_n,T)\to\infty$ it tends to zero, since completions are asymptotically independent there. So it tends to zero at $h_n$, and completions of $A_{h_n}$ are asymptotically independent. Each of them has the law of $A$ at every time, so the limit is the same (\lean{completions_long}). This completes the proof of Theorem~\ref{redraw}.
+
+\paragraph{Small singular values.} The proof already contains the limits of the smoothed counts. On the unit circle those of Theorem~\ref{sing} are the numbers $R_\kappa$ at fixed offsets, up to the constant factors in the definition of $M_{s,w}$. At the effective edge the counts at $w=0$ belong to the quantities for which the argument on later times is carried out, so there is no condition on $h_n$. The library writes the correlation of two Ginibre matrices as $\sqrt m/(\sqrt m+t)$. For given $\rho_m$ the times $t_m$ with $\rho_m=\sqrt m/(\sqrt m+t_m)$ converge to $h/\sqrt c$, and the limit in the library holds along every convergent sequence of times. So it holds for all correlations in the statement (\lean{SparseEdgeSolution/NoiseSensitivity/SingularValuesLimit.lean}).
+
+\paragraph{Stability of the effective edge.} The number $P_n(A)$ is asymptotically the path sum of the whole graph (\lean{path_perron}), and the path sums of the whole and of the known graph are close (\lean{pathSum_stable}). The first statement was shown together with the traces \eqref{traces}. For the second, the products along different paths are orthogonal. For one path with $k$ steps the mean square of the difference of the two products is at most $2k(h_n/\sqrt n)(d/n)^k$. There are at most $n^{k+1}$ such paths, each with the weight $1/(n\,d^{2k})$. So the mean square of $Z(A)-Z(B)$ is at most $C_d\,h_n/\sqrt n$ with $C_d=2\sum_kk\,d^{-k}$, and it tends to zero for $r_n\to1$. This gives the first part of Theorem~\ref{stable}.
+
+For the second part, a graph and its redrawn copy have the law of two completions of the known graph at the time $h_n$ with $e^{-h_n/\sqrt n}=r_n$, which is also $o(\sqrt n)$. Both numbers $P_n$ are close to the path sum of this known graph, hence to each other (\lean{SparseEdgeSolution/NoiseSensitivity/Stable.lean}).
+
+\paragraph{A fixed fraction.} The entries of $A$ and $A'$ at one place have the correlation $r$, so the centered products over one path with $k$ steps have the correlation $r^k$. For finitely many $k$ the sums over the paths with $k$ steps in $A$ and in $A'$ converge jointly to Gaussian variables, independent for different $k$, with variances $d^{-k}$ and covariances $r^kd^{-k}$. The remaining $k$ contribute little, uniformly in $n$ (\lean{refresh_sums}). Since $P_n$ is close to the path sum for both graphs, the covariance of the limits is $\sum_kr^kd^{-k}=r/(d-r)$ and the variances are $\sum_kd^{-k}=1/(d-1)$. This gives Theorem~\ref{fixed} (\lean{SparseEdgeSolution/NoiseSensitivity/Correlated.lean}).
+
+For Theorem~\ref{fixedstat} the residual $D=Y-Q(Z(A))$ is considered first, for $r<1$. The mean over the redrawn copy, given $A$, multiplies the part of degree $k$ by $r^k$. So it has the same mean square as $\E[D\mid A_t]$ at the time $t=-2\sqrt n\log r$, with $t=\infty$ for $r=0$. This time tends to infinity, and then the mean square tends to $L(\infty)=0$, as shown below in the paragraph on variance and degrees (\lean{refresh_small}).
+
+What remains is the mean $M$ of $Q(Z(A'))$ given $A$. It is compared with the mean $M'$ of $Q(Z_r(A)+\xi)$ given $A$. The variance $\sum_k(1-r^{2k})d^{-k}=\frac1{d-1}-\frac{r^2}{d-r^2}$ of $\xi$ is, in the limit, the part of the variance of $Z(A')$ that $A$ does not determine. In $\E(M-M')^2=\E M^2-2\,\E MM'+\E M'^2$ the first term is a mean over two independent redrawn copies of $A$. They have the joint law of a graph and its redrawn copy with $r^2$ in place of $r$. The other two terms are means over $A$ and $A'$. The path sums of both pairs have joint Gaussian limits (\lean{refresh_sums}), and $Q$ is bounded and continuous almost everywhere. So by the covariances the three means have the same limit. So $M-M'\to0$ in mean square (\lean{refresh_score}, \lean{refresh_forecast}).
+
+\paragraph{The law of the conditional mean.} By \eqref{bridge} and its analogue for higher moments, the moments of $\E[Y\mid B]$ are means over several independent completions, and Theorems~\ref{redraw} and~\ref{unit}(i) give their limits. A local statistic is a measurable function of countably many sums over the points of the windows (\lean{SparseEdgeSolution/NoiseSensitivity/Tests.lean}). It can be changed outside the values that windows of points produce, so that it becomes continuous at almost every limiting value (\lean{exists_extension}, \lean{forecast_within}). So for $h<\infty$ the means of the products converge. A bounded limit law is determined by its moments, which gives Theorem~\ref{known}(ii) (\lean{law_of_moments}).
+
+\paragraph{Variance and degrees.} Let $D=Y-Q(Z(A))$. The products of $k$ distinct normalized entries are orthonormal, and the conditional mean given $A_t$ multiplies the mean square of the part of degree $k$ by $e^{-tk/\sqrt n}$. So for every time $t<\infty$ and $n>d$
+\[
+ \E\bigl(\E[D\mid A_t]^2\bigr)=\sum_ke^{-tk/\sqrt n}\,\|D^{=k}\|^2
+\]
+(\lean{condMean_degree}, \lean{condMean_laplace}). For fixed $t$ the left side is the mean of $D(A_1)D(A_2)$ for two completions of $A_t$. It converges to $L(t)$, by Theorem~\ref{redraw} at the effective edge and by Theorem~\ref{unit}(i) on the unit circle, since $P_n$ is asymptotically the path sum in $Q(Z(A))$, and $Q$ is bounded and continuous almost everywhere. So the Laplace transforms of the measures in Theorem~\ref{deg} converge to $L$. The comparison above holds for any two sequences of sizes and times with the same limit. So the laws $\EE_2(\tau)$ are continuous in $\tau$ (\lean{gaussian_limits}), and $L$ is continuous on $[0,\infty]$ with $L(\infty)=0$ (\lean{testOverlap_continuous}, \lean{testOverlap_top}). Continuity at $0$ excludes a mass at $\infty$ in the limit, and $L(\infty)=0$ excludes a mass at $0$. Since $[0,\infty]$ is compact and a measure is determined by its Laplace transform, the measures converge to one limit $\sigma$. This gives Theorem~\ref{deg} for $D$, the strict inequalities in Theorem~\ref{known}(i), and by monotonicity the limit $L(h)$ along every sequence $h_n\to h\in[0,\infty]$ (\lean{degree_limit}, \lean{predicts_of_pairs}).
+
+On both circles the mean of $D$ tends to zero, since $(\E D)^2\le\E(\E[D\mid B]^2)$ and the right side tends to $L(\infty)=0$ for $h=\infty$. So the variance of $\E[D\mid B]$ has the same limit as its mean square, and the degree $k=0$ can be left out. On the unit circle this gives Theorem~\ref{unit}(iii), together with the law of the conditional mean above. At the effective edge $Q$ is constant. So $\E[Y\mid B]$ and $\E[D\mid B]$ have the same variance, and $D$ and $Y$ have the same parts of degree $k\ge1$. This gives Theorems~\ref{known} and~\ref{deg}.
+
+\paragraph{The unit circle.} In Theorem~\ref{unit}(ii) $h=\infty$, so $\E[D\mid B]\to0$ in mean square. Since $r_n\to1$, we have $h_n=o(\sqrt n)$ and $Z(A)-Z(B)\to0$ in mean square. The limit of $Z(A)$ is Gaussian, and $Q$ is bounded and continuous almost everywhere. So $Q(Z(A))-Q(Z(B))\to0$ in mean square, and both limits together give (ii) (\lean{predicts_of_pairs}).
+
+\paragraph{A local statistic with $L(0)>0$.} Let $v_s$ be nonreal and let $Y$ be the minimum of $1$ and $\sum_j\phi(x_j)$ over the points of this window, for a bump function $\phi$ on the disk of radius $1/2$ with $\phi=1$ on the disk of radius $1/4$. The limiting complex window has the mean density $\frac1{2\pi}\operatorname{erfc}(\sqrt2\,\operatorname{Re}x)$, the diagonal of the known edge kernel \cite[(2.28)]{bf}, which is positive and at most $1/\pi$. So a disk of radius $1/2$ contains less than one point in the mean, while the smaller disk contains a point with positive probability. Hence $Y$ is not constant given $P$, and $L(0)>0$. On the unit circle the same holds for the displaced disks, since the bounds on the density hold everywhere (\lean{SparseEdgeSolution/NoiseSensitivity/Example.lean}, \lean{Further/EdgeIntensity.lean}).
+
+\section{The Lean statements}\label{leanst}
+\sloppy All statements are in \lean{SparseEdgeChallenge/NoiseSensitivity.lean}, which imports only Mathlib and contains every definition. Theorem~\ref{crit} is \lean{critical_law_exists} and \lean{critical_law_proper}. Theorem~\ref{redraw} is \lean{redraw_limit} and \lean{completion_limit_effective}. Theorem~\ref{stable} is \lean{edge_stable}, and Theorem~\ref{fixed} is \lean{edge_correlated}. The statements on local statistics are formulated for the effective edge and the unit circle together. Those for Theorems~\ref{known}(i) and~\ref{deg} are for the residual $Y-Q(Z(A))$, where $Q$ is constant at the effective edge. Theorem~\ref{known} is \lean{conditional_mean_critical} and \lean{exists_covariance_pos} for (i) and \lean{conditional_mean_law} for (ii). The sentence after it is \lean{conditional_mean_lost}. Theorem~\ref{deg} is \lean{degree_law}. Theorem~\ref{unit} is \lean{completion_limit} for (i) and \lean{conditional_mean_lost} for (ii), and \lean{conditional_mean_critical}, \lean{exists_covariance_pos}, \lean{conditional_mean_law} and \lean{degree_law}, for the unit circle, for (iii). Theorem~\ref{fixedstat} is \lean{fixed_fraction} and Theorem~\ref{sing} is \lean{singular_values_limit}. The conditional mean given $B$ is written as the mean over the missing edges. In Lean, Theorems~\ref{known}(i) and~\ref{deg} are stated for mean squares of the residual, including the degree $k=0$. The form with variances and degrees $k\ge1$ follows from $\E D\to0$ as shown in Section~\ref{outline}. This last step is not part of the Lean statements.
+
+The library states its limit theorems for countable families of sums $\sum f(x_i)$ and $\sum f(x_i,x_j,o_{ij})$ with smooth compactly supported $f$. The files in \lean{SparseEdgeSolution/NoiseSensitivity} show that countably many such sums determine a window and generate the vague topology, so that the limits hold for the windows themselves. At a multiple eigenvalue the projector is replaced by zero. This has no influence on the limits, since the points of a complex window are distinct in the limit. For $1\le n<d$ the edge probability is set to one.
+
+\begin{thebibliography}{99}
+\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}\raggedright
+\bibitem{bao} Z. Bao, G. Cipolloni, L. Erd\H os, J. Henheik and O. Kolupaiev. \emph{Decorrelation transition in the Wigner minor process}. \arxiv{2503.06549v4}.
+\bibitem{bks} I. Benjamini, G. Kalai and O. Schramm. \emph{Noise sensitivity of Boolean functions and applications to percolation}. \arxiv{math/9811157v2}.
+\bibitem{bl} C. Bordenave and J. Lee. \emph{Noise sensitivity for the top eigenvector of a sparse random matrix}. \arxiv{2106.09570v2}.
+\bibitem{blz} C. Bordenave, G. Lugosi and N. Zhivotovskiy. \emph{Noise sensitivity of the top eigenvector of a Wigner matrix}. \arxiv{1903.04869v2}.
+\bibitem{bch} P. Bourgade, G. Cipolloni and J. Huang. \emph{Fluctuations for non-Hermitian dynamics}. \arxiv{2409.02902v2}.
+\bibitem{bf} S.-S. Byun and P. J. Forrester. \emph{Progress on the study of the Ginibre ensembles I: GinUE}. \arxiv{2211.16223v3}.
+\bibitem{bs} A. Borodin and C. D. Sinclair. \emph{The Ginibre ensemble of real random matrices and its scaling limits}. \arxiv{0805.2986v1}.
+\bibitem{ces} G. Cipolloni, L. Erd\H os and D. Schr\"oder. \emph{Edge universality for non-Hermitian random matrices}. \arxiv{1908.00969v3}.
+\bibitem{cesreal} G. Cipolloni, L. Erd\H os and D. Schr\"oder. \emph{Density of small singular values of the shifted real Ginibre ensemble}. \arxiv{2105.13720v2}.
+\bibitem{cz} S. Coste and Y. Zhu. \emph{The spectral edge of sparse directed Erd\H os--R\'enyi graphs}. \arxiv{2609.18369v1}. Lean proof: \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000135}{PALOMAR-2026-12-18-000135}.
+\bibitem{eig} J. Gatineau. \emph{Eigenvalues and eigenvector overlaps at the spectral edge of sparse random digraphs}. December 2026. \lean{note/eigenvalues.pdf} in the same repository.
+\bibitem{fl} P. J. Forrester and D.-Z. Liu. \emph{Singular values for products of complex Ginibre matrices with a source: hard edge limit and phase transition}. \arxiv{1503.07955v2}.
+\bibitem{fyo} Y. V. Fyodorov. \emph{Microscopic parametric correlations and spectral rigidity in the non-Hermitian threefold way}. \arxiv{2609.13434v1}.
+\bibitem{fyo18} Y. V. Fyodorov. \emph{On statistics of bi-orthogonal eigenvectors in real and complex Ginibre ensembles: combining partial Schur decomposition with supersymmetry}. \arxiv{1710.04699v2}.
+\bibitem{flt} Y. V. Fyodorov and B. Lacroix-A-Chez-Toine. \emph{Parametric correlations in non-Hermitian quantum chaos: random matrix approach}. \arxiv{2606.20824v1}.
+\bibitem{he} Y. He. \emph{Edge universality of sparse Erd\H os--R\'enyi digraphs}. \arxiv{2304.04723v7}.
+\bibitem{hkm} R. S. Hazra, N. Kriukov and M. Mandjes. \emph{Functional central limit theorem for the principal eigenvalue of dynamic Erd\H os--R\'enyi random graphs}. \arxiv{2407.02686v1}.
+\bibitem{jr} I. Jana and S. Rani. \emph{CLT for LES of correlated non-Hermitian random matrices}. \arxiv{2503.22542v3}.
+\bibitem{kllm} P. Keevash, N. Lifshitz, E. Long and D. Minzer. \emph{Hypercontractivity for global functions and sharp thresholds}. \arxiv{1906.05568v1}.
+\bibitem{kol} O. Kolupaiev. \emph{Spectral independence of almost fully correlated random matrices}. \arxiv{2503.21472v1}.
+\bibitem{lee} J. Lee. \emph{Noise sensitivity of second-top eigenvectors of Erd\H os--R\'enyi graphs and sparse matrices}. \arxiv{2001.03328v2}.
+\bibitem{mm} Y. Ma and X. Meng. \emph{Dynamics and noise sensitivity of the spectral radius of the complex Ginibre ensemble}. \arxiv{2612.21398v1}.
+\bibitem{osman} M. Osman. \emph{Universality for diagonal eigenvector overlaps of non-Hermitian random matrices}. \arxiv{2409.16144v2}.
+\bibitem{sss} A. Sah, J. Sahasrabudhe and M. Sawhney. \emph{The limiting spectral law for sparse iid matrices}. \arxiv{2310.17635v2}.
+\bibitem{sodin} S. Sodin. \emph{A limit theorem at the spectral edge for corners of time-dependent Wigner matrices}. \arxiv{1312.1007v4}.
+\bibitem{sos} A. Soshnikov. \emph{Determinantal random point fields}. \arxiv{math/0002099v4}.
+\bibitem{tz} R. Tribe and O. Zaboronski. \emph{The Ginibre evolution in the large-$N$ limit}. \arxiv{1212.6949v2}.
+\bibitem{wang} H. Wang. \emph{Resampling sensitivity of high-dimensional PCA}. \arxiv{2212.14531v2}.
+\bibitem{zk} X. Zhu and D. Kunisky. \emph{Generalized noise sensitivity of eigenvectors: all eigenvectors, inhomogeneous variance profiles, and dependent resampling}. \arxiv{2602.15994v1}.
+\end{thebibliography}
+\end{document}

@@ -19,3 +19,6 @@ public import SparseEdge.Limit.PathCombinations
 public import SparseEdge.Giant.JointWindows
 public import SparseEdge.Giant.Comparison
 public import SparseEdge.Giant.Size
+public import SparseEdge.Prediction.Main
+public import SparseEdge.Prediction.SplitsMain
+public import SparseEdge.Prediction.ViewsDetermine

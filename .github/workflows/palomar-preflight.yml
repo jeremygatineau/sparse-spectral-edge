@@ -24,3 +24,13 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"palomar/eigenvalues/comparator.json","formalization_metadata_path":"palomar/eigenvalues/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  noise-sensitivity:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: noisesensit1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"palomar/noise-sensitivity/comparator.json","formalization_metadata_path":"palomar/noise-sensitivity/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

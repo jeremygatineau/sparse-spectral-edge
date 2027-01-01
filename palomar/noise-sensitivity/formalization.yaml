@@ -1,0 +1,317 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Noise sensitivity at the spectral edge of sparse random digraphs"
+  description: >-
+    We prove a noise sensitivity threshold of order √n replaced edges, out of approximately
+    dn, for the eigenvalues at the spectral edge of directed Erdős–Rényi graphs with n
+    vertices and fixed mean degree d>1. This extends our earlier result (the entry
+    eigenvalues in the same repository) on the edge eigenvalues of a single graph to the
+    joint law of two graphs that differ by the replaced edges. Prior work located a noise
+    sensitivity threshold for the top eigenvector of a Wigner matrix, at a fraction
+    n^(-1/3+o(1)) of the entries. If the number of replaced edges is asymptotic to a
+    constant multiple of √n, the eigenvalues before and after, near fixed points of the
+    effective edge, converge jointly, up to a constant factor in the scale, to the edge
+    eigenvalues of two correlated Ginibre matrices. Far below the threshold they are equal
+    in the limit, and far above it they are independent. The effective edge is the circle of
+    radius √(λ/d), where λ is the Perron eigenvalue. Its random displacement from the unit
+    circle, which breaks edge universality at fixed mean degree, is by contrast stable: it
+    does not change at the scale of the eigenvalue spacing if a vanishing fraction of the
+    edges is replaced, and it remains correlated with the original one if a fixed fraction
+    less than one is. So if many more than √n edges are unknown, but only a vanishing
+    fraction, the known edges determine the position of the edge at this scale, but nothing
+    about the eigenvalues there. The threshold for Wigner matrices is due to Bordenave,
+    Lugosi and Zhivotovskiy (arXiv:1903.04869v2, Theorems 1 and 2). That the displacement
+    breaks edge universality is not among the selected theorems. It is proved for nonreal
+    points in the entry eigenvalues of the same repository
+    (SparseEdge.EigenvalueLimits.edge_universality_fails). The entries of the adjacency
+    matrix A are independent Bernoulli(d/n) variables, loops included. The eigenvalues of
+    A/√d are compared in windows of width n^(-1/2) at finitely many points. At nonreal
+    points the limits include the overlaps of the spectral projectors. We also prove that
+    the limit laws of the correlated Ginibre matrices exist and are unique. If a fixed
+    fraction of the edges is replaced, the fluctuations of the two Perron eigenvalues
+    converge to a Gaussian pair with an explicit correlation. The statement on unknown edges
+    holds in the limit, for bounded statistics of the eigenvalues in these windows that are
+    almost surely continuous in the limit, such as the indicator that a disk around a
+    nonreal point contains an eigenvalue. Their conditional means given the known edges
+    converge to constants. In the critical case the known edges determine a part of the
+    variance of such a statistic, but not all of it, unless the statistic is constant in the
+    limit. The reason for the threshold is that the variance is carried by products of about
+    √n distinct centered entries of A, and missing edges reduce the contribution of a
+    product exponentially in the number of its factors. The smoothed numbers of small
+    singular values of A/√d - z at points z of the edge have the same threshold, for several
+    independent samples of the graph given the known edges.
+  authors:
+    - "Jeremy Gatineau"
+  responsible_maintainers:
+    - "Jeremy Gatineau"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60B20", "15B52", "05C80", "60F05"]
+
+sources:
+  - title: "Joint limit law of the edge eigenvalues of a sparse random digraph before and after the replacement of edges, stability of the effective edge and its correlation for a fixed fraction of replaced edges, small singular values, and limit law of local statistics given the known edges"
+    type: "original-proof"
+    relationship: "other"
+    location: "note/noise-sensitivity.pdf"
+    note: >-
+      First presented in this repository. The note states the results and outlines the
+      proof. A literature search on 30 and 31 December 2026 found no earlier joint limit law
+      for the eigenvalues or the small singular values of two correlated non-Hermitian
+      matrices in a window at a fixed point of the edge, for sparse graphs or for Gaussian
+      matrices, none for the Perron eigenvalue of a directed random graph before and after
+      the replacement of edges, and no earlier result on the noise sensitivity of its
+      eigenvalues.
+  - title: "The Ginibre ensemble of real random matrices and its scaling limits"
+    authors: ["Alexei Borodin", "Christopher D. Sinclair"]
+    id: "arXiv:0805.2986"
+    location: "Theorem 12 and Theorem C.1(2) (version 1)"
+    relationship: "background"
+    note: >-
+      Known part of critical_law_exists and critical_law_proper: the correlation functions at
+      the edge of the eigenvalues of a single matrix, real of even size (Theorem 12) or
+      complex (Theorem C.1(2)). The joint limit of several correlated matrices is not
+      contained in it.
+  - title: "Singular values for products of complex Ginibre matrices with a source: hard edge limit and phase transition"
+    authors: ["Peter J. Forrester", "Dang-Zheng Liu"]
+    id: "arXiv:1503.07955"
+    location: "Theorem 1.2, with r = 0 and ν₀ = 0 (version 2)"
+    relationship: "background"
+    note: >-
+      Known part of singular_values_limit: the limit of the correlation kernel of the small
+      singular values of a single complex Gaussian matrix at the edge.
+  - title: "Density of small singular values of the shifted real Ginibre ensemble"
+    authors: ["Giorgio Cipolloni", "László Erdős", "Dominik Schröder"]
+    id: "arXiv:2105.13720"
+    location: "Theorem 2.1 (version 2)"
+    relationship: "background"
+    note: >-
+      Known part of singular_values_limit: the limit of the density of the small singular
+      values of a single real Gaussian matrix at the edge.
+  - title: "Determinantal random point fields"
+    authors: ["Alexander Soshnikov"]
+    id: "arXiv:math/0002099"
+    location: "Theorem 4(d) and Theorem 5 (version 4)"
+    relationship: "background"
+    note: >-
+      Known part of critical_law_exists and critical_law_proper, for the eigenvalues of a
+      single complex matrix: convergence in law follows from that of the kernels (Theorem 5),
+      and no two points coincide (Theorem 4(d)).
+  - title: "Progress on the study of the Ginibre ensembles I: GinUE"
+    authors: ["Sung-Soo Byun", "Peter J. Forrester"]
+    id: "arXiv:2211.16223"
+    location: "Remark 2.5, (2.28) (version 3)"
+    relationship: "background"
+    note: >-
+      The mean density of the eigenvalues of complex Gaussian matrices at the edge, used in the
+      proof of exists_covariance_pos. The library has its own proof of this density.
+  - title: "Noise sensitivity of Boolean functions and applications to percolation"
+    authors: ["Itai Benjamini", "Gil Kalai", "Oded Schramm"]
+    id: "arXiv:math/9811157"
+    location: "Remark 1.1 and Theorem 1.9 (version 2)"
+    relationship: "background"
+    note: "Noise sensitivity for a fixed fraction of replaced bits, in an equivalent form (Remark 1.1), and its characterization by the low degrees (Theorem 1.9). In the present result a vanishing fraction is enough."
+  - title: "The spectral edge of sparse directed Erdős–Rényi graphs"
+    authors: ["Simon Coste", "Yizhe Zhu"]
+    id: "arXiv:2609.18369"
+    location: "Theorem 1 and Corollary 2 (version 1)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The outer radius of the support of the limiting eigenvalue law of the same matrices, and the moduli of the leading eigenvalues. Not used in the proofs."
+  - title: "Hypercontractivity for global functions and sharp thresholds"
+    authors: ["Peter Keevash", "Noam Lifshitz", "Eoin Long", "Dor Minzer"]
+    id: "arXiv:1906.05568"
+    location: "Lemma 6.3 (version 1)"
+    relationship: "background"
+    note: "The relation between missing and replaced edges for one bit, after exchanging zeros and ones. Proved again in Lean."
+  - title: "Dynamics and noise sensitivity of the spectral radius of the complex Ginibre ensemble"
+    authors: ["Yutao Ma", "Xujia Meng"]
+    id: "arXiv:2612.21398"
+    location: "Theorems 1 and 2 (version 1)"
+    relationship: "background"
+    note: "A transition of the same kind for the largest modulus of a complex Ginibre matrix, where one minus the critical correlation has the order (n log n)^(-1/2)."
+  - title: "Decorrelation transition in the Wigner minor process"
+    authors: ["Zhigang Bao", "Giorgio Cipolloni", "László Erdős", "Joscha Henheik", "Oleksii Kolupaiev"]
+    id: "arXiv:2503.06549"
+    location: "Theorems 2.2, 2.3 and 2.4 (version 4)"
+    relationship: "background"
+    note: "The transition for the top eigenvalues of a Wigner matrix and its minors."
+  - title: "Noise sensitivity of the top eigenvector of a Wigner matrix"
+    authors: ["Charles Bordenave", "Gábor Lugosi", "Nikita Zhivotovskiy"]
+    id: "arXiv:1903.04869"
+    location: "Theorems 1 and 2 (version 2)"
+    relationship: "background"
+    note: "The critical number of resampled entries for the top eigenvector of a symmetric matrix. The note cites later work on sparse symmetric matrices."
+  - title: "The Ginibre evolution in the large-N limit"
+    authors: ["Roger Tribe", "Oleg Zaboronski"]
+    id: "arXiv:1212.6949"
+    location: "Theorem 2 (version 2)"
+    relationship: "background"
+    note: "The two-time correlation of spin variables attached to the real eigenvalues of real Ginibre matrices, in the bulk."
+  - title: "Edge universality of sparse Erdős–Rényi digraphs"
+    authors: ["Yukun He"]
+    id: "arXiv:2304.04723"
+    location: "Theorem 1.1 (version 7)"
+    relationship: "background"
+    note: "Ginibre correlations of the eigenvalues of a single graph at the edge when the mean degree grows at least like a small power of n."
+  - title: "Functional Central Limit Theorem for the principal eigenvalue of dynamic Erdős-Rényi random graphs"
+    authors: ["Rajat Subhra Hazra", "Nikolai Kriukov", "Michel Mandjes"]
+    id: "arXiv:2407.02686"
+    location: "Theorem 3.1 (version 1)"
+    relationship: "background"
+    note: "The Gaussian process limit for the fluctuations of the largest eigenvalue of an undirected graph with fixed edge probability whose edges change in time. Its correlation is that of a single edge."
+  - title: "Universality for Diagonal Eigenvector Overlaps of non-Hermitian Random Matrices"
+    authors: ["Mohammed Osman"]
+    id: "arXiv:2409.16144"
+    location: "Theorem 1.1(ii) (version 2)"
+    relationship: "background"
+    note: "The joint law of an eigenvalue and its diagonal overlap for a single dense matrix, also at the edge. For real matrices it concerns the real eigenvalues. The note cites the Gaussian case."
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000135"
+    relationship: "independent"
+    note: >-
+      Coste and Zhu, for the same matrices: existence, uniqueness and support of the
+      limiting eigenvalue law and convergence of the moduli of the leading eigenvalues. It
+      has no local limit law and no statement on two correlated graphs. The present library
+      does not depend on it.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-09-000001"
+    relationship: "independent"
+    note: >-
+      Its library contains an earlier Lean proof of the eigenvalue law of complex Ginibre
+      matrices. Its selected theorem is a Poincaré inequality. The present library has its
+      own proof of this law and uses it for the mean density of the limit law at a nonreal
+      point.
+
+status:
+  scope: >-
+    Complete proofs of the fourteen selected theorems, for every fixed real d > 1. The
+    conditions are part of the statements: finitely many directions, given by sequences on
+    the unit circle with distinct and pairwise non-conjugate limits, real if the limit is
+    real, and √n(1-r_n) → h, r_n → 1 or a fixed r. The noise is the random replacement of
+    edges, other changes of the matrix are not treated. The joint limit of completions with
+    the fluctuations of their Perron eigenvalues and the limits for completions on the unit
+    circle suppose √n(1-r_n) ≤ n^θ for large n with some θ < 1/16, which holds for h < ∞.
+    All completions belong to one known graph. The singular values are treated through their
+    smoothed numbers below given widths, and at the effective edge only at its points
+    themselves. Limits for a single graph are results of the entries singular-values and
+    eigenvalues of the same repository. The docstrings name the theorems and what they cover. No result from
+    the literature is assumed. The statements contain no rate of
+    convergence and no explicit formula for the limit laws of the eigenvalues and singular
+    values. The library also contains results on completions that separate at several times,
+    and on singular values and eigenvalues of a single graph, which are not part of this
+    selection.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6", "GPT-6.3 Astra", "Claude Fable 5.2"]
+      framework: "Claude Code and Codex"
+      tool_setup: >-
+        AI agents with a local Lean toolchain. They developed the mathematical arguments,
+        wrote the Lean proofs and drafted the note, the README and this file.
+  notes: >-
+    The mathematics, the Lean proofs and the documentation were produced by AI systems
+    under the author's direction, in December 2026. The author checked the statements
+    and is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    For 1 ≤ n < d the edge probability d/n is replaced by one. At a multiple eigenvalue the
+    spectral projector is replaced by zero. Neither affects a limit. The conditional
+    expectation given the known graph is written as the mean over the independent missing
+    edges. The theorems on local statistics are formulated for the effective edge and the
+    unit circle together. Those on the variance and on the degrees are in terms of the
+    statistic minus its limiting mean given the common displacement. At the effective edge
+    this mean is a constant, and the note states the results there for the statistic itself,
+    which is equivalent.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["AI agents"]
+  notes: >-
+    AI agents that had not written them compared the statement file, the note and the README
+    with one another and with the Lean proof, and checked the references. No human expert
+    has refereed the proofs. Their correctness rests on the Lean kernel.
+
+alignment:
+  namespace: "SparseEdge.NoiseSensitivity"
+  statements:
+    - source: "note/noise-sensitivity.pdf, Theorem 1"
+      lean: "SparseEdge.NoiseSensitivity.critical_law_exists"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "Existence and uniqueness, as the limit along all sequences of correlations with the same critical parameter."
+    - source: "note/noise-sensitivity.pdf, Theorem 1"
+      lean: "SparseEdge.NoiseSensitivity.critical_law_proper"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "Countably many points, distinct in complex windows, law of one copy, equal and independent copies at the two ends."
+    - source: "note/noise-sensitivity.pdf, Theorem 2, first part"
+      lean: "SparseEdge.NoiseSensitivity.redraw_limit"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "A graph and its redrawn copy."
+    - source: "note/noise-sensitivity.pdf, Theorem 2, last sentence"
+      lean: "SparseEdge.NoiseSensitivity.completion_limit_effective"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "Any number of independent completions of the known graph."
+    - source: "note/noise-sensitivity.pdf, Theorem 3"
+      lean: "SparseEdge.NoiseSensitivity.edge_stable"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "The fluctuation of the Perron eigenvalue is close to the path sum of the known graph, and to the fluctuation for the redrawn copy."
+    - source: "note/noise-sensitivity.pdf, Theorem 4"
+      lean: "SparseEdge.NoiseSensitivity.edge_correlated"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "A graph and its redrawn copy, for any fixed probability r in [0,1] to be retained."
+    - source: "note/noise-sensitivity.pdf, Theorem 5(i)"
+      lean: "SparseEdge.NoiseSensitivity.conditional_mean_critical"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "Formulated for the statistic minus its limiting mean, whose mean tends to zero. For the unit circle this is Theorem 7(iii)."
+    - source: "note/noise-sensitivity.pdf, Theorem 5(i), last sentence"
+      lean: "SparseEdge.NoiseSensitivity.exists_covariance_pos"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "For both circles."
+    - source: "note/noise-sensitivity.pdf, Theorem 5(ii)"
+      lean: "SparseEdge.NoiseSensitivity.conditional_mean_law"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "For both circles. For the unit circle this is Theorem 7(iii)."
+    - source: "note/noise-sensitivity.pdf, Theorem 6"
+      lean: "SparseEdge.NoiseSensitivity.degree_law"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "Formulated for the statistic minus its limiting mean, which changes only the part of degree zero. For the unit circle this is Theorem 7(iii)."
+    - source: "note/noise-sensitivity.pdf, Theorem 7(i)"
+      lean: "SparseEdge.NoiseSensitivity.completion_limit"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "For both circles."
+    - source: "note/noise-sensitivity.pdf, Theorem 7(ii) and the sentence after Theorem 5"
+      lean: "SparseEdge.NoiseSensitivity.conditional_mean_lost"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "For the unit circle and for the effective edge."
+    - source: "note/noise-sensitivity.pdf, Theorem 8"
+      lean: "SparseEdge.NoiseSensitivity.fixed_fraction"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "For the unit circle and for the effective edge. The mean over the Gaussian variable is written as the mean of Q under a Gaussian law, and the weights r^k as d/r in place of d."
+    - source: "note/noise-sensitivity.pdf, Theorem 9"
+      lean: "SparseEdge.NoiseSensitivity.singular_values_limit"
+      module: "SparseEdgeChallenge.NoiseSensitivity"
+      status: "proved"
+      note: "For both circles. The limit is that of correlated Ginibre matrices along every sequence of correlations with the critical parameter h/√c."
+
+acknowledgements: "The proofs use Lean 4 and Mathlib."

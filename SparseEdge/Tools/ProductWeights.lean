@@ -63,6 +63,18 @@ theorem wsum_const (h : ∀ i, ∑ a, w i a = 1) (c : ℝ) : wsum w (fun _ => c)
   have := wsum_mul (w := w) (f := fun _ => 1) c
   simpa [wsum_one,h] using this
 
+/-- The weight of a difference. -/
+theorem wsum_sub (f g : (ι → α) → ℝ) : wsum w (fun x => f x - g x) = wsum w f - wsum w g := by
+  simp only [wsum,mul_sub,sum_sub_distrib]
+
+/-- A product of point masses. -/
+theorem wsum_point (x : ι → α) (h1 : ∀ i, w i (x i) = 1) (h0 : ∀ i a, a ≠ x i → w i a = 0) (f : (ι → α) → ℝ) :
+    wsum w f = f x := by
+  rw [wsum,sum_eq_single x (fun y _ hy => ?_) (by simp)]
+  · simp [h1]
+  · obtain ⟨i,hi⟩ := ne_iff.mp hy
+    rw [prod_eq_zero (mem_univ i) (h0 i _ hi),zero_mul]
+
 /-- Replacing one coordinate by a fresh copy. -/
 theorem wsum_fresh (i : ι) (f : (ι → α) → ℝ) :
     wsum w (fun x => ∑ a, w i a * f (update x i a)) = (∑ a, w i a) * wsum w f := by
